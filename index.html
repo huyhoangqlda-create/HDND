@@ -231,8 +231,14 @@ function ic(n, sw) {
 }
 
 /* Logo mặc định (thay bằng LOGO_URL trong sheet CauHinh) */
+const LOGO_FILE = 'HDND.png'; // ảnh logo đặt cùng thư mục với index.html trên GitHub
+function logoFail(img) { S.logoBad = (S.logoBad || {}); S.logoBad[img.getAttribute('src')] = 1; img.parentNode.innerHTML = logoSvg(); }
 function logo() {
-  if (S.cfg && S.cfg.logoUrl) return '<img src="' + esc(S.cfg.logoUrl) + '" alt="Logo">';
+  const src = (S.cfg && S.cfg.logoUrl) || LOGO_FILE;
+  if (src && !(S.logoBad && S.logoBad[src])) return '<img src="' + esc(src) + '" alt="Logo" onerror="logoFail(this)">';
+  return logoSvg();
+}
+function logoSvg() {
   const pts = [];
   for (let i = 0; i < 10; i++) {
     const r = i % 2 ? 11 : 27, a = -Math.PI / 2 + i * Math.PI / 5;
