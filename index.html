@@ -195,6 +195,18 @@ button{cursor:pointer}
 .mini{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:#FBF6EC;margin-top:8px;border:0;width:100%;text-align:left;font-size:14.5px;color:var(--ink);line-height:1.4}
 .mini svg{width:20px;height:20px;flex:none;color:#B8872A;margin-top:1px}
 .rowc{padding:12px 0;border-top:1px solid var(--line)}.rowc:first-child{border-top:0;padding-top:0}
+/* ---------- giai đoạn 3 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.stats div{background:#fff;border-radius:16px;padding:12px 4px;text-align:center;font-size:12.5px;color:#7C6A58;box-shadow:0 6px 16px rgba(120,70,20,.08);cursor:pointer}
+.stats b{display:block;font-size:22px;color:var(--ink);margin-bottom:2px}
+.stats .warn b{color:#B3261E}
+.kv{margin-top:12px;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv span{color:#7C6A58;flex:none;max-width:45%}.kv b{text-align:right;font-weight:600}
+.weekbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weekbar div{text-align:center}.weekbar b{display:block;font-size:16px}.weekbar span{font-size:13.5px;color:#7C6A58}
+.ev{margin-bottom:10px;padding:16px 18px}
+.evtime{font-weight:700;color:var(--red);font-size:15px}
 </style>
 </head>
 <body>
@@ -225,7 +237,7 @@ button{cursor:pointer}
  *  Để trống = CHẾ ĐỘ XEM THỬ với dữ liệu mẫu.
  * ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzt8eAEKi_a-YB9aoLeVHfTH9-fIz7jp11HN7lr8VnJc7koLGizALwPUWopYid2H_y18A/exec';
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '3.0.0';
 
 /* ------------------------- Trạng thái ------------------------- */
 const S = {
@@ -396,6 +408,9 @@ function paint(banner, key) {
     case 'bieuquyet': html = bqHTML(); break;
     case 'phieu': html = pykHTML(p ? decodeURIComponent(p) : ''); break;
     case 'chatvan': html = cvHTML(); break;
+    case 'kiennghi': case 'donthu': html = m3HTML(r, p ? decodeURIComponent(p) : ''); break;
+    case 'giamsat': html = gsHTML(p ? decodeURIComponent(p) : ''); break;
+    case 'lich': html = lichHTML(); break;
     case 'kyhop': html = p ? kyHopDetailHTML(decodeURIComponent(p)) : kyHopHTML(); break;
     case 'tailieu': html = taiLieuHTML(); break;
     case 'doimk': html = changePwHTML(false); break;
@@ -409,6 +424,9 @@ function paint(banner, key) {
   else if (r === 'bieuquyet') initBQ();
   else if (r === 'phieu') initPyk(p ? decodeURIComponent(p) : '');
   else if (r === 'chatvan') initCV();
+  else if (r === 'kiennghi' || r === 'donthu') initM3(r, p ? decodeURIComponent(p) : '');
+  else if (r === 'giamsat') initGS(p ? decodeURIComponent(p) : '');
+  else if (r === 'lich') initLich();
   window.scrollTo(0, S.scroll[key] || 0);
 }
 
@@ -508,13 +526,13 @@ const MODULES = [
     d: 'Đăng ký chất vấn, phát biểu thảo luận tại kỳ họp; theo dõi thứ tự và nội dung trả lời.' },
   { k: 'bieuquyet', t: 'Biểu quyết', c: '#3F8F5A', i: 'vote', ph: 1,
     d: 'Biểu quyết điện tử tại kỳ họp. Màn hình chỉ hiển thị tổng số tán thành, không tán thành, không biểu quyết.' },
-  { k: 'kiennghi', t: 'Kiến nghị cử tri', c: '#C2861C', i: 'mega', ph: 3,
+  { k: 'kiennghi', t: 'Kiến nghị cử tri', c: '#C2861C', i: 'mega', ph: 1,
     d: 'Tổng hợp kiến nghị cử tri theo tổ dân phố; theo dõi cơ quan giải quyết, thời hạn và kết quả trả lời.' },
-  { k: 'giamsat', t: 'Giám sát', c: '#4B5BA8', i: 'watch', ph: 3,
+  { k: 'giamsat', t: 'Giám sát', c: '#4B5BA8', i: 'watch', ph: 1,
     d: 'Kế hoạch giám sát của Ban Kinh tế - Xã hội và Ban Pháp chế; kiến nghị sau giám sát và tiến độ khắc phục.' },
-  { k: 'lich', t: 'Lịch công tác', c: '#A0526D', i: 'clock', ph: 3,
+  { k: 'lich', t: 'Lịch công tác', c: '#A0526D', i: 'clock', ph: 1,
     d: 'Lịch công tác của Thường trực HĐND và lịch tiếp công dân của đại biểu.' },
-  { k: 'donthu', t: 'Đơn thư', c: '#7656C0', i: 'mail', ph: 3,
+  { k: 'donthu', t: 'Đơn thư', c: '#7656C0', i: 'mail', ph: 1,
     d: 'Đơn thư của công dân gửi đến đại biểu; theo dõi việc chuyển đơn và kết quả giải quyết.' }
 ];
 function homeHTML() {
@@ -803,6 +821,9 @@ async function pulseLoad() {
   setBadge('bieuquyet', r.bq ? 'Mở' : '');
   setBadge('phieu', isDB() ? (r.chuaTraLoi || '') : (r.phieuMo || ''));
   setBadge('chatvan', r.cvDang ? '●' : '');
+  setBadge('lich', r.lichHomNay || '');
+  setBadge('kiennghi', r.knQuaHan || '');
+  setBadge('donthu', r.donMoi || '');
 }
 function initHome() { pulseLoad().catch(() => {}); startPoll(pulseLoad, 10000); }
 
@@ -1091,7 +1112,7 @@ function mock2(action, p) {
     case 'pulse': { const o = M2.bq.find(b => b.trangThai === 'Đang biểu quyết'); const ph = M2.pyk.filter(x => x.trangThai === 'Đang lấy ý kiến');
       const cv = M2.cv.find(c => c.trangThai === 'Đang phát biểu');
       return { ok: true, bq: o ? { ma: o.ma, noiDung: o.noiDung, kyHop: o.kyHop } : null, phieuMo: ph.length,
-        chuaTraLoi: u.vaiTro === 'DAI_BIEU' ? ph.filter(x => !(M2.ans[x.ma] || []).some(r => r.u === me)).length : 0, cvDang: cv ? { kyHop: cv.kyHop, loai: cv.loai } : null }; }
+        chuaTraLoi: u.vaiTro === 'DAI_BIEU' ? ph.filter(x => !(M2.ans[x.ma] || []).some(r => r.u === me)).length : 0, cvDang: cv ? { kyHop: cv.kyHop, loai: cv.loai } : null, ...mock3Pulse() }; }
     case 'bqList': return bqList();
     case 'bqVote': { const b = M2.bq.find(x => x.ma === p.ma); if (!b || b.trangThai !== 'Đang biểu quyết') return fail('Nội dung này hiện không mở biểu quyết');
       (M2.votes[b.ma] = M2.votes[b.ma] || {})[me] = p.luaChon; return bqList(); }
@@ -1116,6 +1137,355 @@ function mock2(action, p) {
       return cvList(); }
   }
   return null;
+}
+
+/* ===================== GIAI ĐOẠN 3 ===================== */
+const M3UI = {
+  kiennghi: {
+    title: 'Kiến nghị cử tri', icon: 'mega', id: 'MaKN', head: 'NoiDung', status: 'TinhTrang', due: 'HanTraLoi',
+    done: ['Đã trả lời', 'Đã giải quyết xong'], wait: ['Chờ chuyển'],
+    filters: [['TinhTrang', 'Tình trạng', 'TinhTrangKN'], ['ToDanPho', 'Tổ dân phố', 'ToDanPho'], ['LinhVuc', 'Lĩnh vực', 'LinhVuc']],
+    search: ['NoiDung', 'ToDanPho', 'CoQuanGiaiQuyet', 'KyTiepXuc', 'MaKN'],
+    meta: [['ToDanPho', 'pin', ''], ['KyTiepXuc', 'calendar', ''], ['CoQuanGiaiQuyet', 'building', ''], ['HanTraLoi', 'clock', 'Hạn trả lời: ']],
+    detail: [['KyTiepXuc', 'Kỳ tiếp xúc cử tri'], ['ToDanPho', 'Tổ dân phố'], ['LinhVuc', 'Lĩnh vực'], ['CoQuanGiaiQuyet', 'Cơ quan giải quyết'],
+             ['HanTraLoi', 'Hạn trả lời'], ['NguoiNhap', 'Người ghi nhận'], ['NgayNhap', 'Ngày ghi nhận']],
+    result: ['KetQuaTraLoi', 'Kết quả trả lời'], doc: 'MaTL_TraLoi',
+    create: { roles: ['DAI_BIEU', 'QUAN_TRI'], label: 'Ghi nhận kiến nghị',
+      fields: [['KyTiepXuc', 'Kỳ tiếp xúc cử tri', 'text', 'VD: Trước Kỳ họp thứ Mười'], ['ToDanPho', 'Tổ dân phố *', 'list:ToDanPho', 'VD: Tổ dân phố số 3'],
+               ['LinhVuc', 'Lĩnh vực', 'select:LinhVuc'], ['NoiDung', 'Nội dung kiến nghị *', 'area', 'Ghi đúng ý kiến của cử tri…']],
+      note: 'Kiến nghị được chuyển đến chuyên viên tổng hợp, theo dõi.' },
+    update: [['TinhTrang', 'Tình trạng', 'select:TinhTrangKN'], ['CoQuanGiaiQuyet', 'Cơ quan giải quyết', 'text'],
+             ['HanTraLoi', 'Hạn trả lời', 'date'], ['KetQuaTraLoi', 'Kết quả trả lời', 'area']]
+  },
+  donthu: {
+    title: 'Đơn thư', icon: 'mail', id: 'MaDon', head: 'NoiDungTomTat', status: 'TinhTrang', due: 'HanGiaiQuyet',
+    done: ['Đã có kết quả', 'Lưu đơn'], wait: ['Mới tiếp nhận'],
+    filters: [['TinhTrang', 'Tình trạng', 'TinhTrangDon'], ['DaiBieuNhan', 'Đại biểu tiếp nhận', null]],
+    search: ['NoiDungTomTat', 'NguoiGui', 'DiaChi', 'ChuyenDen', 'MaDon'],
+    meta: [['NguoiGui', 'user', 'Người gửi: '], ['NgayNhan', 'calendar', 'Ngày nhận: '], ['ChuyenDen', 'building', 'Chuyển đến: '], ['HanGiaiQuyet', 'clock', 'Hạn giải quyết: ']],
+    detail: [['NguoiGui', 'Người gửi'], ['DiaChi', 'Địa chỉ'], ['NgayNhan', 'Ngày nhận'], ['DaiBieuNhan', 'Đại biểu tiếp nhận'],
+             ['ChuyenDen', 'Chuyển đến'], ['HanGiaiQuyet', 'Hạn giải quyết'], ['NguoiNhap', 'Người ghi nhận']],
+    result: ['KetQua', 'Kết quả giải quyết'],
+    create: { roles: ['DAI_BIEU', 'QUAN_TRI'], label: 'Ghi nhận đơn thư',
+      fields: [['NgayNhan', 'Ngày nhận', 'date'], ['NguoiGui', 'Người gửi *', 'text', 'Họ tên người gửi'], ['DiaChi', 'Địa chỉ', 'text', 'Tổ dân phố / địa chỉ'],
+               ['NoiDungTomTat', 'Nội dung tóm tắt *', 'area', 'Tóm tắt nội dung đơn…']],
+      note: 'Không ghi số CCCD, số điện thoại của công dân. Đại biểu chỉ xem được đơn do mình tiếp nhận.' },
+    update: [['TinhTrang', 'Tình trạng', 'select:TinhTrangDon'], ['ChuyenDen', 'Chuyển đến', 'text'],
+             ['HanGiaiQuyet', 'Hạn giải quyết', 'date'], ['KetQua', 'Kết quả giải quyết', 'area']]
+  }
+};
+S.m3 = {}; S.m3f = {};
+
+/* ---- tiện ích ngày ---- */
+function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function isOverdue(it, due, done) { const t = it['_t' + due]; return !!t && done.indexOf(it.TinhTrang) < 0 && t < startOfToday(); }
+function toInputDate(s) { const m = String(s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }
+function dmList(key, mod, field) {
+  const base = (S.danhMuc.all && S.danhMuc.all[key]) || (key === 'LinhVuc' ? S.danhMuc.linhVuc : []) || [];
+  const extra = mod && S.m3[mod] ? S.m3[mod].map(x => x[field]) : [];
+  return uniq(base.concat(extra));
+}
+function stChip(st, c) {
+  if (!st) return '';
+  const cls = c.done.indexOf(st) >= 0 ? 'g' : c.wait.indexOf(st) >= 0 ? 'b' : '';
+  return '<span class="chip ' + cls + '">' + esc(st) + '</span>';
+}
+async function m3Fetch(mod) { const r = await api('m3List', { mod: mod }); S.m3[mod] = r.items; return r.items; }
+function fieldHTML(f, val, mod) {
+  const [k, label, type, ph] = f, id = 'ff_' + k;
+  let inp;
+  if (type === 'area') inp = '<textarea class="ta" id="' + id + '" placeholder="' + esc(ph || '') + '">' + esc(val) + '</textarea>';
+  else if (type === 'date') inp = '<input class="inp" type="date" id="' + id + '" value="' + toInputDate(val) + '">';
+  else if (type.indexOf('select:') === 0) {
+    const opts = dmList(type.slice(7), mod, k);
+    if (val && opts.indexOf(val) < 0) opts.unshift(val);
+    inp = '<select class="sel" id="' + id + '"><option value="">— Chọn —</option>' + opts.map(o => '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+  } else if (type.indexOf('list:') === 0) {
+    inp = '<input class="inp" id="' + id + '" list="dl_' + k + '" placeholder="' + esc(ph || '') + '" value="' + esc(val) + '">' +
+      '<datalist id="dl_' + k + '">' + dmList(type.slice(5), mod, k).map(o => '<option value="' + esc(o) + '">').join('') + '</datalist>';
+  } else inp = '<input class="inp" id="' + id + '" placeholder="' + esc(ph || '') + '" value="' + esc(val) + '">';
+  return '<div class="lbl">' + esc(label) + '</div>' + inp;
+}
+function readFields(fields) { const o = {}; fields.forEach(f => { const el = $('ff_' + f[0]); if (el) o[f[0]] = el.value; }); return o; }
+
+/* ======== Màn hình chung cho Kiến nghị cử tri và Đơn thư ======== */
+function m3HTML(mod, sub) {
+  const c = M3UI[mod];
+  return headerHTML(sub ? mod : 'home') + '<div class="ptitle">' + esc(c.title) + '</div><div id="m3body">' + loadingBlock() + '</div>';
+}
+function initM3(mod, sub) {
+  const box = $('m3body');
+  m3Fetch(mod).then(() => {
+    if (!sub) renderM3List(mod, true);
+    else if (sub === 'moi') renderM3Form(mod);
+    else renderM3Detail(mod, sub);
+  }).catch(e => { box.innerHTML = errBlock(e.message, 'initM3(\'' + mod + '\',\'' + esc(sub || '') + '\')'); });
+}
+function renderM3List(mod, full) {
+  const c = M3UI[mod], box = $('m3body'); if (!box) return;
+  const f = S.m3f[mod] = S.m3f[mod] || { q: '', quaHan: false };
+  const items = S.m3[mod] || [];
+  if (full) {
+    const nDone = items.filter(x => c.done.indexOf(x[c.status]) >= 0).length;
+    const nOver = items.filter(x => isOverdue(x, c.due, c.done)).length;
+    const canCreate = c.create && c.create.roles.indexOf(S.user.vaiTro) >= 0;
+    box.innerHTML =
+      '<div class="stats"><div><b>' + items.length + '</b>Tổng số</div><div><b>' + (items.length - nDone) + '</b>Đang xử lý</div>' +
+      '<div><b>' + nDone + '</b>Đã xong</div><div class="' + (nOver ? 'warn' : '') + '" onclick="S.m3f.' + mod + '.quaHan=!S.m3f.' + mod + '.quaHan;renderM3List(\'' + mod + '\',true)"><b>' + nOver + '</b>Quá hạn' + (f.quaHan ? ' ✓' : '') + '</div></div>' +
+      (canCreate ? '<button class="btn full" style="margin:16px 0 4px" onclick="nav(\'' + mod + '/moi\')">+ ' + esc(c.create.label.toUpperCase()) + '</button>' : '') +
+      '<div class="card fcard" style="margin-top:14px"><label class="search">' + ic('search', 2.2) + '<input placeholder="Tìm kiếm…" value="' + esc(f.q) + '" oninput="S.m3f.' + mod + '.q=this.value;renderM3List(\'' + mod + '\')"></label>' +
+      c.filters.map(fl => {
+        const opts = dmList(fl[2], mod, fl[0]);
+        if (!opts.length || (!fl[2] && opts.length < 2 && !f[fl[0]])) return '';
+        return '<div class="lbl">' + esc(fl[1]) + '</div><select class="sel" onchange="S.m3f.' + mod + '[\'' + fl[0] + '\']=this.value;renderM3List(\'' + mod + '\')">' +
+          '<option value="">Tất cả</option>' + opts.map(o => '<option' + (f[fl[0]] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+      }).join('') + '</div>' +
+      '<div class="crow"><span id="m3count"></span>' + (f.q || f.quaHan || c.filters.some(fl => f[fl[0]]) ? '<button class="clear" onclick="S.m3f.' + mod + '={q:\'\',quaHan:false};renderM3List(\'' + mod + '\',true)">Xóa bộ lọc</button>' : '') + '</div><div id="m3list"></div>';
+  }
+  const q = fold(f.q).trim();
+  const list = items.filter(x => (!f.quaHan || isOverdue(x, c.due, c.done)) && c.filters.every(fl => !f[fl[0]] || x[fl[0]] === f[fl[0]]) &&
+    (!q || fold(c.search.map(k => x[k]).join(' ')).indexOf(q) >= 0))
+    .sort((a, b) => (isOverdue(b, c.due, c.done) - isOverdue(a, c.due, c.done)) || (String(b[c.id]) > String(a[c.id]) ? 1 : -1));
+  $('m3count').textContent = list.length + ' mục';
+  $('m3list').innerHTML = list.length ? list.map(x =>
+    '<button class="doc" onclick="nav(\'' + mod + '/' + encodeURIComponent(x[c.id]) + '\')"><div class="dicon">' + ic(c.icon, 1.8) + '</div><div class="dbody">' +
+    stChip(x[c.status], c) + (isOverdue(x, c.due, c.done) ? ' <span class="chip r">Quá hạn</span>' : '') +
+    '<div class="dtitle">' + esc(x[c.head]) + '</div>' +
+    c.meta.filter(m => x[m[0]]).map(m => '<div class="dmeta">' + ic(m[1]) + esc(m[2] + x[m[0]]) + '</div>').join('') +
+    '</div><div class="chev">' + ic('chev') + '</div></button>').join('') : emptyHTML(c.icon, items.length ? 'Không có mục phù hợp.' : 'Chưa có dữ liệu.');
+}
+function renderM3Detail(mod, ma) {
+  const c = M3UI[mod], box = $('m3body'); if (!box) return;
+  const x = (S.m3[mod] || []).find(i => i[c.id] === ma);
+  if (!x) { box.innerHTML = emptyHTML(c.icon, 'Không tìm thấy hoặc bạn không có quyền xem.'); return; }
+  let h = '<div class="card">' + stChip(x[c.status], c) + (isOverdue(x, c.due, c.done) ? ' <span class="chip r">Quá hạn</span>' : '') +
+    ' <span class="chip x">' + esc(x[c.id]) + '</span><div class="pre" style="font-size:16.5px;font-weight:600">' + esc(x[c.head]) + '</div>' +
+    '<div class="kv">' + c.detail.filter(d => x[d[0]]).map(d => '<div><span>' + esc(d[1]) + '</span><b>' + esc(x[d[0]]) + '</b></div>').join('') + '</div>' +
+    (x[c.result[0]] ? '<div class="verdict ok" style="font-weight:500"><b>' + esc(c.result[1]) + ':</b><div class="pre" style="margin-top:4px">' + esc(x[c.result[0]]) + '</div></div>' : '') +
+    (c.doc && x[c.doc] ? docLinks(String(x[c.doc]).split(/[,;\s]+/)) : '') + '</div>';
+  if (isAdmin() && c.update) {
+    h += '<div class="sec">Cập nhật xử lý</div><div class="card">' + c.update.map(f => fieldHTML(f, x[f[0]] || '', mod)).join('') +
+      '<button class="btn full" onclick="m3Update(\'' + mod + '\',\'' + esc(ma) + '\')">LƯU CẬP NHẬT</button></div>';
+  }
+  box.innerHTML = h;
+}
+async function m3Update(mod, ma) {
+  const c = M3UI[mod];
+  try {
+    const r = await api('m3Save', { mod: mod, ma: ma, data: readFields(c.update) }, 'Đang lưu…');
+    S.m3[mod] = r.items; renderM3Detail(mod, ma); toast('Đã lưu cập nhật'); window.scrollTo(0, 0);
+  } catch (e) { toast(e.message); }
+}
+function renderM3Form(mod) {
+  const c = M3UI[mod], box = $('m3body'); if (!box) return;
+  if (!c.create || c.create.roles.indexOf(S.user.vaiTro) < 0) { box.innerHTML = emptyHTML(c.icon, 'Bạn không có quyền ghi nhận mục này.'); return; }
+  const today = new Date(), p = n => String(n).padStart(2, '0');
+  const todayS = p(today.getDate()) + '/' + p(today.getMonth() + 1) + '/' + today.getFullYear();
+  box.innerHTML = '<div class="card">' + (c.create.note ? '<p class="note" style="margin:0 0 4px">' + esc(c.create.note) + '</p>' : '') +
+    c.create.fields.map(f => fieldHTML(f, f[2] === 'date' ? todayS : '', mod)).join('') +
+    '<button class="btn full" onclick="m3Create(\'' + mod + '\')">' + esc(c.create.label.toUpperCase()) + '</button></div>';
+}
+async function m3Create(mod) {
+  const c = M3UI[mod], d = readFields(c.create.fields);
+  const miss = c.create.fields.filter(f => /\*$/.test(f[1]) && !String(d[f[0]] || '').trim());
+  if (miss.length) { toast('Vui lòng nhập: ' + miss.map(f => f[1].replace(' *', '')).join(', ')); return; }
+  try {
+    const r = await api('m3Save', { mod: mod, data: d }, 'Đang gửi…');
+    S.m3[mod] = r.items; toast('Đã ghi nhận ' + r.ma);
+    location.replace('#' + mod + '/' + encodeURIComponent(r.ma));
+  } catch (e) { toast(e.message); }
+}
+
+/* ======================= GIÁM SÁT ======================= */
+const GS_DONE = ['Hoàn thành'], KNGS_DONE = ['Đã hoàn thành'];
+function gsHTML(ma) { return headerHTML(ma ? 'giamsat' : 'home') + '<div class="ptitle">Giám sát</div><div id="gsbody">' + loadingBlock() + '</div>'; }
+function initGS(ma) {
+  Promise.all([m3Fetch('giamsat'), m3Fetch('kngs')]).then(() => ma ? renderGSDetail(ma) : renderGSList())
+    .catch(e => { $('gsbody').innerHTML = errBlock(e.message, 'initGS(\'' + esc(ma || '') + '\')'); });
+}
+function gsChip(st, done) { return st ? '<span class="chip ' + (done.indexOf(st) >= 0 ? 'g' : /Kế hoạch|Chưa/.test(st) ? 'b' : '') + '">' + esc(st) + '</span>' : ''; }
+function renderGSList() {
+  const box = $('gsbody'); if (!box) return;
+  const bans = uniq(dmList('BanGS', 'giamsat', 'Ban'));
+  const f = S.gsBan || '';
+  const items = (S.m3.giamsat || []).filter(g => !f || g.Ban === f).slice().reverse();
+  box.innerHTML = '<div class="card fcard"><div class="lbl" style="margin-top:0">Cơ quan giám sát</div><select class="sel" onchange="S.gsBan=this.value;renderGSList()"><option value="">Tất cả</option>' +
+    bans.map(b => '<option' + (b === f ? ' selected' : '') + '>' + esc(b) + '</option>').join('') + '</select></div><div style="height:14px"></div>' +
+    (items.length ? items.map(g => {
+      const kn = (S.m3.kngs || []).filter(k => k.MaGS === g.MaGS), ok = kn.filter(k => KNGS_DONE.indexOf(k.TinhTrang) >= 0).length;
+      const over = kn.filter(k => isOverdue(k, 'HanKhacPhuc', KNGS_DONE)).length;
+      return '<button class="doc" onclick="nav(\'giamsat/' + encodeURIComponent(g.MaGS) + '\')"><div class="dicon">' + ic('watch', 1.8) + '</div><div class="dbody">' +
+        (g.Ban ? '<span class="chip">' + esc(g.Ban) + '</span> ' : '') + gsChip(g.TrangThai, GS_DONE) +
+        '<div class="dtitle">' + esc(g.TenCuocGiamSat) + '</div>' +
+        (g.DoiTuong ? '<div class="dmeta">' + ic('building') + esc(g.DoiTuong) + '</div>' : '') +
+        (g.ThoiGian ? '<div class="dmeta">' + ic('calendar') + esc(g.ThoiGian) + '</div>' : '') +
+        (kn.length ? '<div class="dmeta">' + ic('vote') + '<span>Kiến nghị sau giám sát: ' + ok + '/' + kn.length + ' đã hoàn thành' + (over ? ' · <b style="color:#B3261E">' + over + ' quá hạn</b>' : '') + '</span></div>' +
+          '<div class="track"><div class="fill" style="width:' + Math.round(ok * 100 / kn.length) + '%;background:#2E8B57"></div></div>' : '') +
+        '</div><div class="chev">' + ic('chev') + '</div></button>';
+    }).join('') : emptyHTML('watch', isAdmin() ? 'Chưa có cuộc giám sát. Chuyên viên nhập ở sheet GiamSat.' : 'Chưa có cuộc giám sát nào.'));
+}
+function renderGSDetail(ma) {
+  const box = $('gsbody'); if (!box) return;
+  const g = (S.m3.giamsat || []).find(x => x.MaGS === ma);
+  if (!g) { box.innerHTML = emptyHTML('watch', 'Không tìm thấy cuộc giám sát.'); return; }
+  const kn = (S.m3.kngs || []).filter(k => k.MaGS === ma);
+  const ids = s => String(s || '').split(/[,;\s]+/).filter(Boolean);
+  let h = '<div class="card">' + (g.Ban ? '<span class="chip">' + esc(g.Ban) + '</span> ' : '') + gsChip(g.TrangThai, GS_DONE) +
+    '<h2 class="qtitle">' + esc(g.TenCuocGiamSat) + '</h2><div class="kv">' +
+    (g.DoiTuong ? '<div><span>Đối tượng giám sát</span><b>' + esc(g.DoiTuong) + '</b></div>' : '') +
+    (g.ThoiGian ? '<div><span>Thời gian</span><b>' + esc(g.ThoiGian) + '</b></div>' : '') + '</div>' +
+    docLinks(ids(g.MaTL_KeHoach).concat(ids(g.MaTL_BaoCao))) +
+    (isAdmin() ? '<div class="lbl">Trạng thái cuộc giám sát</div><div style="display:flex;gap:8px"><select class="sel" id="gs_tt">' +
+      dmList('TrangThaiGS', 'giamsat', 'TrangThai').map(o => '<option' + (o === g.TrangThai ? ' selected' : '') + '>' + esc(o) + '</option>').join('') +
+      '</select><button class="sbtn green" onclick="gsSave(\'' + esc(ma) + '\')">Lưu</button></div>' : '') + '</div>';
+  h += '<div class="sec">Kiến nghị sau giám sát (' + kn.length + ')</div>';
+  h += kn.length ? kn.map(k => '<div class="card" style="margin-bottom:12px">' + gsChip(k.TinhTrang, KNGS_DONE) +
+    (isOverdue(k, 'HanKhacPhuc', KNGS_DONE) ? ' <span class="chip r">Quá hạn</span>' : '') +
+    '<div class="pre" style="font-weight:600">' + esc(k.NoiDung) + '</div><div class="kv">' +
+    (k.CoQuanThucHien ? '<div><span>Cơ quan thực hiện</span><b>' + esc(k.CoQuanThucHien) + '</b></div>' : '') +
+    (k.HanKhacPhuc ? '<div><span>Hạn khắc phục</span><b>' + esc(k.HanKhacPhuc) + '</b></div>' : '') + '</div>' +
+    (k.TienDo ? '<div class="verdict ' + (KNGS_DONE.indexOf(k.TinhTrang) >= 0 ? 'ok' : '') + '" style="font-weight:500;background:#FBF6EC"><b>Tiến độ:</b> ' + esc(k.TienDo) + '</div>' : '') +
+    (isAdmin() ? '<div id="kf_' + esc(k.MaKNGS) + '"><div class="acts"><button class="sbtn" onclick="kngsForm(\'' + esc(k.MaKNGS) + '\')">Cập nhật tiến độ</button></div></div>' : '') +
+    '</div>').join('') : emptyHTML('vote', 'Chưa có kiến nghị sau giám sát.');
+  box.innerHTML = h;
+}
+function kngsForm(id) {
+  const k = (S.m3.kngs || []).find(x => x.MaKNGS === id); if (!k) return;
+  $('kf_' + id).innerHTML = '<div class="lbl">Tình trạng</div><select class="sel" id="kt_' + id + '">' +
+    dmList('TinhTrangKNGS', 'kngs', 'TinhTrang').map(o => '<option' + (o === k.TinhTrang ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>' +
+    '<div class="lbl">Tiến độ thực hiện</div><textarea class="ta" id="kd_' + id + '">' + esc(k.TienDo) + '</textarea>' +
+    '<div class="acts"><button class="sbtn green" onclick="kngsSave(\'' + id + '\')">Lưu</button><button class="sbtn" onclick="renderGSDetail(\'' + esc(k.MaGS) + '\')">Hủy</button></div>';
+}
+async function kngsSave(id) {
+  const k = (S.m3.kngs || []).find(x => x.MaKNGS === id);
+  try {
+    const r = await api('m3Save', { mod: 'kngs', ma: id, data: { TinhTrang: $('kt_' + id).value, TienDo: $('kd_' + id).value } }, 'Đang lưu…');
+    S.m3.kngs = r.items; renderGSDetail(k.MaGS); toast('Đã cập nhật tiến độ');
+  } catch (e) { toast(e.message); }
+}
+async function gsSave(ma) {
+  try { const r = await api('m3Save', { mod: 'giamsat', ma: ma, data: { TrangThai: $('gs_tt').value } }, 'Đang lưu…'); S.m3.giamsat = r.items; renderGSDetail(ma); toast('Đã lưu'); }
+  catch (e) { toast(e.message); }
+}
+
+/* ======================= LỊCH CÔNG TÁC ======================= */
+const LICH_COLOR = { 'Thường trực HĐND': '#8E1F1A', 'Tiếp công dân': '#A0526D', 'Kỳ họp': '#E0632E', 'Giám sát': '#4B5BA8', 'Tiếp xúc cử tri': '#C2861C' };
+function lichHTML() { return headerHTML('home') + '<div class="ptitle">Lịch công tác</div><div id="lichbody">' + loadingBlock() + '</div>'; }
+function initLich() {
+  S.week = S.week || 0;
+  m3Fetch('lich').then(renderLich).catch(e => { $('lichbody').innerHTML = errBlock(e.message, 'initLich()'); });
+}
+function renderLich() {
+  const box = $('lichbody'); if (!box) return;
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7) + 7 * S.week);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 7);
+  const p = n => String(n).padStart(2, '0'), dm = d => p(d.getDate()) + '/' + p(d.getMonth() + 1);
+  const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const loai = S.lichLoai || '';
+  const items = (S.m3.lich || []).filter(l => l._tBatDau >= mon.getTime() && l._tBatDau < sun.getTime() && (!loai || l.Loai === loai))
+    .sort((a, b) => a._tBatDau - b._tBatDau);
+  const types = dmList('LoaiLich', 'lich', 'Loai');
+  let h = '<div class="card fcard"><div class="weekbar"><button class="sbtn" onclick="S.week--;renderLich()">‹ Trước</button>' +
+    '<div><b>' + (S.week === 0 ? 'Tuần này' : S.week === 1 ? 'Tuần sau' : S.week === -1 ? 'Tuần trước' : 'Tuần') + '</b><span>' + dm(mon) + ' – ' + dm(new Date(sun.getTime() - 86400000)) + '/' + mon.getFullYear() + '</span></div>' +
+    '<button class="sbtn" onclick="S.week++;renderLich()">Sau ›</button></div>' +
+    (S.week !== 0 ? '<button class="clear" style="display:block;margin:8px auto 0" onclick="S.week=0;renderLich()">Về tuần này</button>' : '') +
+    '<div class="lbl">Loại lịch</div><select class="sel" onchange="S.lichLoai=this.value;renderLich()"><option value="">Tất cả</option>' +
+    types.map(t => '<option' + (t === loai ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></div>';
+  if (!items.length) { box.innerHTML = h + emptyHTML('clock', 'Không có lịch trong tuần này.'); return; }
+  let cur = '';
+  items.forEach(l => {
+    const d = new Date(l._tBatDau), key = d.toDateString();
+    if (key !== cur) {
+      cur = key;
+      const isToday = d.toDateString() === new Date().toDateString();
+      h += '<div class="sec">' + days[d.getDay()] + ', ' + dm(d) + (isToday ? ' <span class="chip g" style="text-transform:none">Hôm nay</span>' : '') + '</div>';
+    }
+    const t1 = (l.BatDau.split(' ')[1] || ''), t2 = l.KetThuc ? (l.KetThuc.split(' ')[1] || '') : '';
+    const col = LICH_COLOR[l.Loai] || '#6E655B';
+    h += '<div class="card ev" style="border-left:5px solid ' + col + '"><div class="evtime">' + (t1 ? esc(t1) + (t2 ? ' – ' + esc(t2) : '') : 'Cả ngày') + '</div>' +
+      '<div class="dtitle" style="-webkit-line-clamp:unset;margin-top:4px">' + esc(l.TieuDe) + '</div>' +
+      (l.Loai ? '<span class="chip" style="background:' + col + '1A;color:' + col + '">' + esc(l.Loai) + '</span>' : '') +
+      (l.DiaDiem ? '<div class="dmeta">' + ic('pin') + esc(l.DiaDiem) + '</div>' : '') +
+      (l.ChuTri ? '<div class="dmeta">' + ic('user') + 'Chủ trì: ' + esc(l.ChuTri) + '</div>' : '') +
+      (l.ThanhPhan ? '<div class="dmeta">' + ic('layers') + 'Thành phần: ' + esc(l.ThanhPhan) + '</div>' : '') +
+      (l.GhiChu ? '<div class="muted">' + esc(l.GhiChu) + '</div>' : '') + '</div>';
+  });
+  box.innerHTML = h;
+}
+
+/* ---- Dữ liệu mẫu giai đoạn 3 (chỉ dùng ở chế độ xem thử) ---- */
+const M3D = (() => {
+  const p = n => String(n).padStart(2, '0');
+  const day = (off, h, m) => { const d = new Date(); d.setHours(h || 0, m || 0, 0, 0); d.setDate(d.getDate() + off); return d; };
+  const fd = (d, t) => p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + (t ? ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) : '');
+  const D = (o, k, d, t) => { o[k] = fd(d, t); o['_t' + k] = d.getTime(); return o; };
+  const kn = [
+    ['Tổ dân phố số 2', 'Đô thị - Đất đai - Môi trường', 'Đề nghị cải tạo rãnh thoát nước ngõ 12, thường xuyên ngập khi mưa lớn.', 'UBND phường', -3, 'Đang giải quyết', ''],
+    ['Tổ dân phố số 5', 'Đô thị - Đất đai - Môi trường', 'Đề nghị bổ sung đèn chiếu sáng tuyến đường nội khu dân cư.', 'UBND phường', 10, 'Đã trả lời', 'UBND phường đã đưa vào kế hoạch lắp đặt quý I/2027.'],
+    ['Tổ dân phố số 1', 'Văn hóa - Xã hội', 'Đề nghị sửa chữa nhà văn hóa tổ dân phố đã xuống cấp.', 'UBND phường', 20, 'Đang giải quyết', ''],
+    ['Tổ dân phố số 7', 'Pháp chế - Nội chính', 'Đề nghị tăng cường tuần tra, bảo đảm an ninh khu vực chợ vào ban đêm.', 'Công an phường', 5, 'Chờ chuyển', ''],
+    ['Tổ dân phố số 3', 'Kinh tế - Ngân sách', 'Đề nghị công khai danh sách hộ được hỗ trợ theo chính sách.', '', null, 'Chờ chuyển', '']
+  ].map((r, i) => { const o = { MaKN: 'KN' + p(i + 1).padStart(4, '0'), KyTiepXuc: 'Trước Kỳ họp thứ Mười', ToDanPho: r[0], LinhVuc: r[1], NoiDung: r[2] + ' (dữ liệu mẫu)',
+    CoQuanGiaiQuyet: r[3], TinhTrang: r[5], KetQuaTraLoi: r[6], MaTL_TraLoi: '', NguoiNhap: 'Đại biểu 0' + (i + 1), HanTraLoi: '' };
+    if (r[4] !== null) D(o, 'HanTraLoi', day(r[4])); D(o, 'NgayNhap', day(-12)); return o; });
+  const giamsat = [
+    { MaGS: 'GS001', Ban: 'Ban Pháp chế', TenCuocGiamSat: 'Giám sát việc giải quyết thủ tục hành chính tại Bộ phận một cửa (dữ liệu mẫu)', DoiTuong: 'UBND phường', ThoiGian: 'Tháng 10–11/2026', MaTL_KeHoach: '', MaTL_BaoCao: 'TL0002', TrangThai: 'Đang theo dõi khắc phục' },
+    { MaGS: 'GS002', Ban: 'Ban Kinh tế - Xã hội', TenCuocGiamSat: 'Giám sát công tác quản lý trật tự xây dựng đô thị (dữ liệu mẫu)', DoiTuong: 'UBND phường, các tổ dân phố', ThoiGian: 'Quý I/2027', MaTL_KeHoach: '', MaTL_BaoCao: '', TrangThai: 'Kế hoạch' }
+  ];
+  const kngs = [
+    ['Rút ngắn thời gian giải quyết hồ sơ đất đai, công khai quy trình tại Bộ phận một cửa.', 'UBND phường', -2, 'Đang thực hiện', 'Đã niêm yết quy trình; đang rà soát hồ sơ tồn.'],
+    ['Bố trí thêm máy tra cứu, hỗ trợ người dân nộp hồ sơ trực tuyến.', 'UBND phường', 30, 'Đã hoàn thành', 'Đã lắp 01 máy tra cứu từ ngày 01/12/2026.'],
+    ['Chấn chỉnh việc trả kết quả trễ hạn, xin lỗi công dân theo quy định.', 'UBND phường', 15, 'Chưa thực hiện', '']
+  ].map((r, i) => D({ MaKNGS: 'KNGS000' + (i + 1), MaGS: 'GS001', NoiDung: r[0], CoQuanThucHien: r[1], TinhTrang: r[3], TienDo: r[4] }, 'HanKhacPhuc', day(r[2])));
+  const lich = [
+    [0, 8, 0, 11, 0, 'Tiếp công dân', 'Tiếp công dân định kỳ của Thường trực HĐND', 'Trụ sở HĐND - UBND phường', 'Phó Chủ tịch HĐND', 'Đại biểu tổ 2'],
+    [1, 14, 0, 16, 30, 'Thường trực HĐND', 'Họp Thường trực HĐND chuẩn bị Kỳ họp thứ Mười', 'Phòng họp tầng 2', 'Chủ tịch HĐND', 'Thường trực HĐND, Trưởng các Ban'],
+    [2, 8, 0, 11, 30, 'Tiếp xúc cử tri', 'Tiếp xúc cử tri trước Kỳ họp thứ Mười – Tổ đại biểu số 1', 'Nhà văn hóa tổ dân phố số 2', 'Tổ trưởng tổ đại biểu', 'Tổ đại biểu số 1'],
+    [3, 8, 0, 11, 0, 'Giám sát', 'Ban Pháp chế giám sát công tác hòa giải ở cơ sở', 'UBND phường', 'Trưởng Ban Pháp chế', 'Thành viên Ban Pháp chế'],
+    [-1, 8, 0, 10, 0, 'Khác', 'Dự hội nghị trực tuyến của HĐND thành phố', 'Hội trường UBND phường', '', 'Thường trực HĐND']
+  ].map((r, i) => { const o = { MaLich: 'L000' + (i + 1), Loai: r[5], TieuDe: r[6] + ' (mẫu)', DiaDiem: r[7], ChuTri: r[8], ThanhPhan: r[9], GhiChu: '', KetThuc: '' };
+    D(o, 'BatDau', day(r[0], r[1], r[2]), true); D(o, 'KetThuc', day(r[0], r[3], r[4]), true); return o; });
+  const donthu = [
+    ['Công dân A (mẫu)', 'Tổ dân phố số 4', 'Đề nghị giải quyết tranh chấp lối đi chung giữa hai hộ gia đình.', 'Đại biểu xem thử', 'UBND phường', -1, 'Đang giải quyết', ''],
+    ['Công dân B (mẫu)', 'Tổ dân phố số 6', 'Phản ánh tiếng ồn từ cơ sở sản xuất gần khu dân cư.', 'Đại biểu 05', 'UBND phường', 12, 'Đã chuyển', ''],
+    ['Công dân C (mẫu)', 'Tổ dân phố số 1', 'Đề nghị xem xét chế độ trợ cấp cho người cao tuổi.', 'Đại biểu xem thử', '', null, 'Mới tiếp nhận', '']
+  ].map((r, i) => { const o = { MaDon: 'DT000' + (i + 1), NguoiGui: r[0], DiaChi: r[1], NoiDungTomTat: r[2], DaiBieuNhan: r[3], ChuyenDen: r[4], TinhTrang: r[6], KetQua: r[7], NguoiNhap: r[3], HanGiaiQuyet: '' };
+    D(o, 'NgayNhan', day(-8 + i)); if (r[5] !== null) D(o, 'HanGiaiQuyet', day(r[5])); return o; });
+  return { kiennghi: kn, giamsat: giamsat, kngs: kngs, lich: lich, donthu: donthu, fd: fd, D: D,
+    dm: { TinhTrangKN: ['Chờ chuyển', 'Đang giải quyết', 'Đã trả lời', 'Đã giải quyết xong'], ToDanPho: [], BanGS: ['Ban Kinh tế - Xã hội', 'Ban Pháp chế', 'Thường trực HĐND'],
+      TrangThaiGS: ['Kế hoạch', 'Đang giám sát', 'Đã có báo cáo', 'Đang theo dõi khắc phục', 'Hoàn thành'], TinhTrangKNGS: ['Chưa thực hiện', 'Đang thực hiện', 'Đã hoàn thành'],
+      LoaiLich: ['Thường trực HĐND', 'Tiếp công dân', 'Kỳ họp', 'Giám sát', 'Tiếp xúc cử tri', 'Khác'], TinhTrangDon: ['Mới tiếp nhận', 'Đã chuyển', 'Đang giải quyết', 'Đã có kết quả', 'Lưu đơn'] } };
+})();
+const M3PERM = {
+  kiennghi: { id: 'MaKN', pre: 'KN', create: ['KyTiepXuc', 'ToDanPho', 'NoiDung', 'LinhVuc'], update: ['TinhTrang', 'CoQuanGiaiQuyet', 'HanTraLoi', 'KetQuaTraLoi'], def: { TinhTrang: 'Chờ chuyển' } },
+  giamsat: { id: 'MaGS', update: ['TrangThai'] }, kngs: { id: 'MaKNGS', update: ['TienDo', 'TinhTrang'] }, lich: { id: 'MaLich' },
+  donthu: { id: 'MaDon', pre: 'DT', create: ['NgayNhan', 'NguoiGui', 'DiaChi', 'NoiDungTomTat'], update: ['TinhTrang', 'ChuyenDen', 'HanGiaiQuyet', 'KetQua'], def: { TinhTrang: 'Mới tiếp nhận' } }
+};
+function mock3Pulse() {
+  const today = new Date().toDateString(), u = S.user || {};
+  const over = (x, due, done) => x['_t' + due] && done.indexOf(x.TinhTrang) < 0 && x['_t' + due] < startOfToday();
+  return { lichHomNay: M3D.lich.filter(l => new Date(l._tBatDau).toDateString() === today).length,
+    knQuaHan: (u.vaiTro === 'QUAN_TRI' || u.vaiTro === 'THEO_DOI') ? M3D.kiennghi.filter(k => over(k, 'HanTraLoi', ['Đã trả lời', 'Đã giải quyết xong'])).length : 0,
+    donMoi: u.vaiTro === 'QUAN_TRI' ? M3D.donthu.filter(d => d.TinhTrang === 'Mới tiếp nhận').length : 0 };
+}
+function mock3(action, p) {
+  if (action !== 'm3List' && action !== 'm3Save') return null;
+  const u = S.user || {}, c = M3PERM[p.mod]; if (!c) return { ok: false, error: 'Chức năng không tồn tại' };
+  const list = () => ({ ok: true, items: M3D[p.mod].filter(x => p.mod !== 'donthu' || u.vaiTro !== 'DAI_BIEU' || x.DaiBieuNhan === u.hoTen || x.NguoiNhap === u.hoTen).map(x => Object.assign({}, x)) });
+  if (action === 'm3List') return list();
+  const set = (o, k, v) => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) M3D.D(o, k, new Date(+m[1], +m[2] - 1, +m[3])); else { o[k] = v || ''; if (/^(Ngay|Han)/.test(k)) delete o['_t' + k]; } };
+  if (p.ma) {
+    if (u.vaiTro !== 'QUAN_TRI' || !c.update) return { ok: false, error: 'Bạn không có quyền thực hiện thao tác này' };
+    const o = M3D[p.mod].find(x => x[c.id] === p.ma); c.update.forEach(k => { if (k in p.data) set(o, k, p.data[k]); });
+    return Object.assign(list(), { ma: p.ma });
+  }
+  if (!c.create || u.vaiTro === 'THEO_DOI') return { ok: false, error: 'Không thêm được mục này' };
+  const o = Object.assign({}, c.def); c.create.forEach(k => set(o, k, p.data[k]));
+  o.NguoiNhap = u.hoTen; if (p.mod === 'donthu' && u.vaiTro === 'DAI_BIEU') o.DaiBieuNhan = u.hoTen;
+  if (p.mod === 'kiennghi') M3D.D(o, 'NgayNhap', new Date());
+  o[c.id] = c.pre + String(M3D[p.mod].length + 1).padStart(4, '0'); M3D[p.mod].push(o);
+  return Object.assign(list(), { ma: o[c.id] });
 }
 
 /* ------------------------- Khởi động ------------------------- */
@@ -1160,11 +1530,11 @@ function mockApi(action, p) {
       case 'login': return ok({ ok: true, token: 'demo-token', user: Object.assign(user, { phaiDoiMK: /^doimk/i.test(p.username || '') }) });
       case 'bootstrap': return ok({ ok: true, user: S.user || user, kyHop: MOCK.kyHop, taiLieu: MOCK.taiLieu,
         danhMuc: { loaiVB: ['Nghị quyết', 'Dự thảo nghị quyết', 'Tờ trình', 'Báo cáo', 'Kế hoạch', 'Chương trình', 'Thông báo', 'Giấy mời', 'Công văn', 'Tài liệu khác'],
-                   linhVuc: ['Kinh tế - Ngân sách', 'Đô thị - Đất đai - Môi trường', 'Văn hóa - Xã hội', 'Pháp chế - Nội chính', 'Tổ chức - Bộ máy', 'Khác'] } });
+                   linhVuc: ['Kinh tế - Ngân sách', 'Đô thị - Đất đai - Môi trường', 'Văn hóa - Xã hội', 'Pháp chế - Nội chính', 'Tổ chức - Bộ máy', 'Khác'], all: M3D.dm } });
       case 'changePassword': return ok({ ok: true, user: Object.assign({}, S.user, { phaiDoiMK: false }) });
       case 'getFile': return ok({ ok: true, name: 'tai-lieu-mau.pdf', mime: 'application/pdf', data: MOCK_PDF });
       case 'logout': return ok({ ok: true });
-      default: return ok(mock2(action, p) || { ok: false, error: 'Chức năng không tồn tại' });
+      default: return ok(mock2(action, p) || mock3(action, p) || { ok: false, error: 'Chức năng không tồn tại' });
     }
   }, action === 'getFile' ? 500 : 250));
 }
