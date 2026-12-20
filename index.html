@@ -148,6 +148,53 @@ button{cursor:pointer}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 .splash .emblem{width:120px;height:120px}
+/* ---------- giai đoạn 2 ---------- */
+.tile{position:relative}
+.badge{position:absolute;top:0;left:calc(50% + min(7vw,30px));min-width:24px;height:24px;border-radius:12px;background:#D7261E;color:#fff;font-size:12.5px;font-weight:700;
+  display:grid;place-items:center;padding:0 7px;border:2px solid #FBEFD6;font-style:normal}
+.badge[hidden]{display:none}
+#pulse .live{margin-top:12px}
+.live span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sec{font-weight:700;color:var(--red);margin:22px 4px 10px;font-size:14.5px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:#7C6A58;font-size:14px;margin-top:8px;line-height:1.45}
+.qtitle{font-size:19px;line-height:1.4;margin:12px 0 4px}
+.pre{white-space:pre-wrap;line-height:1.55;font-size:15.5px;margin-top:12px;word-break:break-word}
+.chip.r{background:#FBE7E5;color:#9E2A22}
+.livechip{background:#E3F3E7;color:#1F6B37;font-weight:700;letter-spacing:.4px;display:inline-flex;align-items:center;gap:6px}
+.blink{width:8px;height:8px;border-radius:50%;background:#2E8B57;display:inline-block;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.bqopen{border:2.5px solid #3F8F5A;margin-top:14px}
+.vbtns{display:grid;gap:10px;margin-top:18px}
+.vbtn{height:60px;border-radius:16px;border:2px solid;font-weight:700;font-size:17.5px;background:#fff;transition:.15s}
+.vbtn:active{transform:scale(.98)}
+.vbtn.t{border-color:#2E8B57;color:#2E8B57}.vbtn.t.on{background:#2E8B57;color:#fff}
+.vbtn.k{border-color:#C0392B;color:#C0392B}.vbtn.k.on{background:#C0392B;color:#fff}
+.vbtn.n{border-color:#8A8178;color:#6E655B}.vbtn.n.on{background:#8A8178;color:#fff}
+.bars{margin-top:12px}
+.br{margin-top:12px}
+.br .brt{display:flex;justify-content:space-between;font-size:15px}
+.br small{font-weight:500;color:#7C6A58}
+.track{height:10px;background:#F0EBE4;border-radius:6px;overflow:hidden;margin-top:6px}
+.fill{height:100%;border-radius:6px;transition:width .4s}
+.verdict{margin-top:14px;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:12px;line-height:1.45}
+.verdict.ok{background:#E3F3E7;color:#1F6B37}.verdict.no{background:#FBE7E5;color:#9E2A22}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sbtn{border:0;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14.5px;background:#F3E9D7;color:#5A4634}
+.sbtn.red{background:#A8302C;color:#fff}.sbtn.green{background:#2E8B57;color:#fff}
+.ta{width:100%;min-height:120px;border:1.5px solid #E6E1DA;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;resize:vertical;background:#F7F5F2;outline:none;color:var(--ink)}
+.ta:focus,.inp:focus{border-color:#D3A35A;background:#fff}
+.inp{width:100%;height:52px;border:1.5px solid #E6E1DA;border-radius:14px;padding:0 14px;font-size:16px;background:#F7F5F2;outline:none;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F2EEE8;padding:5px;border-radius:14px}
+.seg button{height:46px;border:0;border-radius:10px;background:none;font-weight:600;font-size:15.5px;color:#6A5644}
+.seg button.on{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.opt{display:flex;align-items:center;gap:12px;padding:15px 14px;border:1.5px solid #E6E1DA;border-radius:14px;margin-bottom:10px;font-weight:600;font-size:16.5px}
+.opt.on{border-color:var(--red2);background:#FFF6F4}
+.opt input{width:22px;height:22px;accent-color:var(--red2);margin:0}
+.cvitem.now{outline:3px solid #2E8B57}
+.num{width:36px;height:36px;border-radius:50%;background:var(--soft);color:#8A6420;font-weight:700;display:grid;place-items:center;flex:none}
+.mini{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:#FBF6EC;margin-top:8px;border:0;width:100%;text-align:left;font-size:14.5px;color:var(--ink);line-height:1.4}
+.mini svg{width:20px;height:20px;flex:none;color:#B8872A;margin-top:1px}
+.rowc{padding:12px 0;border-top:1px solid var(--line)}.rowc:first-child{border-top:0;padding-top:0}
 </style>
 </head>
 <body>
@@ -178,7 +225,7 @@ button{cursor:pointer}
  *  Để trống = CHẾ ĐỘ XEM THỬ với dữ liệu mẫu.
  * ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbzt8eAEKi_a-YB9aoLeVHfTH9-fIz7jp11HN7lr8VnJc7koLGizALwPUWopYid2H_y18A/exec';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '2.0.0';
 
 /* ------------------------- Trạng thái ------------------------- */
 const S = {
@@ -322,10 +369,10 @@ function nav(h) { closeDrawer(); delete S.scroll[h]; go(h); }
 
 function render() {
   const app = $('app');
-  const banner = DEMO ? '<div class="demo">CHẾ ĐỘ XEM THỬ · dữ liệu mẫu · nhập tên và mật khẩu bất kỳ</div>' : '';
+  const banner = DEMO ? '<div class="demo">CHẾ ĐỘ XEM THỬ · tên bắt đầu bằng admin = chuyên viên, td = theo dõi, tên khác = đại biểu</div>' : '';
   if (!S.ready) { app.innerHTML = banner + '<div class="splash"><div class="emblem">' + logo() + '</div><div class="spin"></div></div>'; return; }
-  if (!S.user) { closeViewer(); S.screenKey = null; app.innerHTML = banner + loginHTML(); afterLogin(); return; }
-  if (S.user.phaiDoiMK) { closeViewer(); S.screenKey = null; app.innerHTML = banner + changePwHTML(true); return; }
+  if (!S.user) { stopPoll(); closeViewer(); S.screenKey = null; app.innerHTML = banner + loginHTML(); afterLogin(); return; }
+  if (S.user.phaiDoiMK) { stopPoll(); closeViewer(); S.screenKey = null; app.innerHTML = banner + changePwHTML(true); return; }
 
   const key = location.hash.slice(1) || 'home';
   curKey = key;
@@ -342,9 +389,13 @@ function render() {
   paint(banner, key);
 }
 function paint(banner, key) {
+  stopPoll();
   const [r, p] = key.split('/');
   let html;
   switch (r) {
+    case 'bieuquyet': html = bqHTML(); break;
+    case 'phieu': html = pykHTML(p ? decodeURIComponent(p) : ''); break;
+    case 'chatvan': html = cvHTML(); break;
     case 'kyhop': html = p ? kyHopDetailHTML(decodeURIComponent(p)) : kyHopHTML(); break;
     case 'tailieu': html = taiLieuHTML(); break;
     case 'doimk': html = changePwHTML(false); break;
@@ -354,6 +405,10 @@ function paint(banner, key) {
   $('app').innerHTML = banner + '<div class="wrap">' + html + '</div>';
   S.screenKey = key;
   if (r === 'tailieu') renderDocList();
+  else if (key === 'home') initHome();
+  else if (r === 'bieuquyet') initBQ();
+  else if (r === 'phieu') initPyk(p ? decodeURIComponent(p) : '');
+  else if (r === 'chatvan') initCV();
   window.scrollTo(0, S.scroll[key] || 0);
 }
 
@@ -447,11 +502,11 @@ async function doChangePw(ev, forced) {
 const MODULES = [
   { k: 'kyhop', t: 'Kỳ họp', c: '#E0632E', i: 'calendar', ph: 1 },
   { k: 'tailieu', t: 'Kho tài liệu', c: '#4A7CC4', i: 'books', ph: 1 },
-  { k: 'phieu', t: 'Phiếu xin ý kiến', c: '#3D8C8C', i: 'chat', ph: 2,
+  { k: 'phieu', t: 'Phiếu xin ý kiến', c: '#3D8C8C', i: 'chat', ph: 1,
     d: 'Đại biểu trả lời phiếu xin ý kiến của Thường trực HĐND giữa hai kỳ họp; Thường trực xem tổng hợp kết quả.' },
-  { k: 'chatvan', t: 'Chất vấn / Thảo luận', c: '#B54141', i: 'mic', ph: 2,
+  { k: 'chatvan', t: 'Chất vấn / Thảo luận', c: '#B54141', i: 'mic', ph: 1,
     d: 'Đăng ký chất vấn, phát biểu thảo luận tại kỳ họp; theo dõi thứ tự và nội dung trả lời.' },
-  { k: 'bieuquyet', t: 'Biểu quyết', c: '#3F8F5A', i: 'vote', ph: 2,
+  { k: 'bieuquyet', t: 'Biểu quyết', c: '#3F8F5A', i: 'vote', ph: 1,
     d: 'Biểu quyết điện tử tại kỳ họp. Màn hình chỉ hiển thị tổng số tán thành, không tán thành, không biểu quyết.' },
   { k: 'kiennghi', t: 'Kiến nghị cử tri', c: '#C2861C', i: 'mega', ph: 3,
     d: 'Tổng hợp kiến nghị cử tri theo tổ dân phố; theo dõi cơ quan giải quyết, thời hạn và kết quả trả lời.' },
@@ -466,9 +521,10 @@ function homeHTML() {
   const live = S.kyHop.find(k => k.trangThai === 'Đang diễn ra');
   return headerHTML() +
     (live ? '<button class="live" onclick="nav(\'kyhop/' + encodeURIComponent(live.ma) + '\')"><i class="dot"></i><div><b>' + esc(live.ten) + '</b><span>Đang diễn ra · bấm để xem tài liệu</span></div></button>' : '') +
+    '<div id="pulse"></div>' +
     '<div class="grid">' + MODULES.map(m =>
       '<button class="tile" onclick="nav(\'' + (m.ph === 1 ? m.k : 'mod/' + m.k) + '\')">' +
-      '<div class="circle" style="background:' + m.c + '">' + ic(m.i, 1.9) + '</div>' +
+      '<div class="circle" style="background:' + m.c + '">' + ic(m.i, 1.9) + '</div><i class="badge" id="bd-' + m.k + '" hidden></i>' +
       '<div class="tlabel">' + esc(m.t) + '</div>' + (m.ph > 1 ? '<div class="soon">Sắp có</div>' : '') + '</button>').join('') +
     '</div>';
 }
@@ -547,7 +603,7 @@ function renderDocList() {
   $('dcount').textContent = list.length + ' tài liệu';
   $('doclist').innerHTML = list.length ? list.map(docCard).join('') : emptyHTML('search', 'Không có tài liệu phù hợp.');
 }
-function clearFilter() { S.f = { q: '', kyHop: '', loai: '', linhVuc: '' }; S.screenKey = null; paint(DEMO ? '<div class="demo">CHẾ ĐỘ XEM THỬ · dữ liệu mẫu · nhập tên và mật khẩu bất kỳ</div>' : '', 'tailieu'); }
+function clearFilter() { S.f = { q: '', kyHop: '', loai: '', linhVuc: '' }; S.screenKey = null; paint(DEMO ? '<div class="demo">CHẾ ĐỘ XEM THỬ · tên bắt đầu bằng admin = chuyên viên, td = theo dõi, tên khác = đại biểu</div>' : '', 'tailieu'); }
 function docCard(d) {
   return '<button class="doc" onclick="openDoc(\'' + esc(d.ma) + '\')">' +
     '<div class="dicon">' + ic(/Nghị quyết/i.test(d.loai) && !/Dự thảo/i.test(d.loai) ? 'award' : 'file', 1.8) + '</div>' +
@@ -675,11 +731,391 @@ async function refreshData() {
   catch (e) { toast(e.message); }
 }
 async function doLogout() {
-  closeDrawer();
+  closeDrawer(); stopPoll();
   try { await api('logout', {}, 'Đang đăng xuất…'); } catch (e) {}
   clearSession();
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   render();
+}
+
+/* ===================== GIAI ĐOẠN 2 ===================== */
+const isAdmin = () => S.user && S.user.vaiTro === 'QUAN_TRI';
+const isLive = () => S.user && (S.user.vaiTro === 'QUAN_TRI' || S.user.vaiTro === 'THEO_DOI');
+const isDB = () => S.user && S.user.vaiTro === 'DAI_BIEU';
+
+/* ---- Tự cập nhật định kỳ ---- */
+let pollT = null;
+function stopPoll() { clearTimeout(pollT); pollT = null; S.pollFn = null; }
+function startPoll(fn, ms) {
+  stopPoll(); S.pollFn = fn;
+  const tick = async () => {
+    if (S.pollFn !== fn) return;
+    if (!document.hidden && !$('viewer').classList.contains('open')) { try { await fn(); } catch (e) {} }
+    if (S.pollFn === fn) pollT = setTimeout(tick, ms);
+  };
+  pollT = setTimeout(tick, ms);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.pollFn) { const f = S.pollFn; f().catch(() => {}); } });
+
+/* ---- Tiện ích chung ---- */
+function loadingBlock() { return '<div class="card empty"><div class="spin" style="margin:0 auto 12px"></div>Đang tải…</div>'; }
+function errBlock(m, retry) { return '<div class="card empty">' + esc(m) + (retry ? '<br><br><button class="sbtn red" onclick="' + retry + '">Thử lại</button>' : '') + '</div>'; }
+function defaultKy() {
+  const k = S.kyHop.find(x => x.trangThai === 'Đang diễn ra') ||
+    S.kyHop.filter(x => x.trangThai === 'Sắp diễn ra').slice(-1)[0] || S.kyHop[0];
+  return k ? k.ten : '';
+}
+function kySel(reload) {
+  if (!S.ky || !S.kyHop.some(k => k.ten === S.ky)) S.ky = defaultKy();
+  return '<div class="card fcard" style="padding:14px 16px"><div class="lbl" style="margin-top:0">Kỳ họp</div>' +
+    '<select class="sel" onchange="S.ky=this.value;' + reload + '">' +
+    S.kyHop.map(k => '<option' + (k.ten === S.ky ? ' selected' : '') + ' value="' + esc(k.ten) + '">' + esc(k.ten) + (k.trangThai ? ' · ' + esc(k.trangThai) : '') + '</option>').join('') +
+    (S.kyHop.length ? '' : '<option value="">Chưa có kỳ họp</option>') + '</select></div>';
+}
+function docLinks(ids) {
+  const ds = (ids || []).map(id => S.taiLieu.find(d => d.ma === id)).filter(Boolean);
+  if (!ds.length) return '';
+  return '<div style="margin-top:10px">' + ds.map(d => '<button class="mini" onclick="openDoc(\'' + esc(d.ma) + '\')">' + ic('file') +
+    '<span><b>' + esc(d.loai) + (d.so ? ' ' + esc(d.so) : '') + '</b><br>' + esc(d.trichYeu) + '</span></button>').join('') + '</div>';
+}
+function bars(rows, tong) {
+  return '<div class="bars">' + rows.map(r => {
+    const pct = tong ? Math.round(r[1] * 1000 / tong) / 10 : 0;
+    return '<div class="br"><div class="brt"><span>' + esc(r[0]) + '</span><b>' + r[1] + ' <small>(' + String(pct).replace('.', ',') + '%)</small></b></div>' +
+      '<div class="track"><div class="fill" style="width:' + pct + '%;background:' + r[2] + '"></div></div></div>';
+  }).join('') + '</div>';
+}
+function setBadge(k, txt) {
+  const el = $('bd-' + k); if (!el) return;
+  if (txt) { el.textContent = txt; el.hidden = false; } else el.hidden = true;
+}
+
+/* ---- Trang chủ: thông báo nhanh ---- */
+async function pulseLoad() {
+  const r = await api('pulse');
+  S.pulse = r;
+  const box = $('pulse'); if (!box) return;
+  let h = '';
+  if (r.bq) h += '<button class="live" style="background:linear-gradient(135deg,#2E8B57,#1F6B3D)" onclick="S.ky=\'' + esc(r.bq.kyHop) + '\';nav(\'bieuquyet\')"><i class="dot"></i><div><b>Đang biểu quyết</b><span>' + esc(r.bq.noiDung) + '</span></div></button>';
+  if (r.chuaTraLoi) h += '<button class="live" style="background:linear-gradient(135deg,#3D8C8C,#2A6B6B)" onclick="nav(\'phieu\')"><i class="dot" style="background:#FFE08A;box-shadow:0 0 0 4px rgba(255,224,138,.3)"></i><div><b>' + r.chuaTraLoi + ' phiếu xin ý kiến chờ bạn trả lời</b><span>Bấm để xem và trả lời</span></div></button>';
+  if (r.cvDang) h += '<button class="live" style="background:linear-gradient(135deg,#B54141,#8E2A2A)" onclick="S.ky=\'' + esc(r.cvDang.kyHop) + '\';nav(\'chatvan\')"><i class="dot"></i><div><b>Đang diễn ra phần ' + esc((r.cvDang.loai || 'chất vấn').toLowerCase()) + '</b><span>' + esc(r.cvDang.kyHop) + '</span></div></button>';
+  box.innerHTML = h;
+  setBadge('bieuquyet', r.bq ? 'Mở' : '');
+  setBadge('phieu', isDB() ? (r.chuaTraLoi || '') : (r.phieuMo || ''));
+  setBadge('chatvan', r.cvDang ? '●' : '');
+}
+function initHome() { pulseLoad().catch(() => {}); startPoll(pulseLoad, 10000); }
+
+/* ======================= BIỂU QUYẾT ======================= */
+function bqHTML() {
+  return headerHTML('home') + '<div class="ptitle">Biểu quyết</div>' + kySel('initBQ()') + '<div id="bqbody">' + loadingBlock() + '</div>';
+}
+function initBQ() {
+  $('bqbody').innerHTML = loadingBlock(); S.bqSig = '';
+  bqLoad().catch(e => { $('bqbody').innerHTML = errBlock(e.message, 'initBQ()'); });
+  startPoll(bqLoad, 4000);
+}
+async function bqLoad() {
+  const r = await api('bqList', { kyHop: S.ky });
+  S.bq = r.items; renderBQ();
+}
+function bqResult(i, done) {
+  const k = i.kq; if (!k) return '';
+  return bars([['Tán thành', k.tanThanh, '#2E8B57'], ['Không tán thành', k.khongTanThanh, '#C0392B'], ['Không biểu quyết', k.khongBieuQuyet, '#9A9088']], k.tong) +
+    (done ? '<div class="verdict ' + (k.quaNua ? 'ok' : 'no') + '">Tán thành ' + k.tanThanh + '/' + k.tong + ' đại biểu – ' + (k.quaNua ? 'đạt' : 'chưa đạt') + ' quá nửa tổng số đại biểu</div>'
+          : '<div class="muted">Đã bấm: ' + k.daBam + '/' + k.tong + ' đại biểu · Không biểu quyết gồm cả đại biểu chưa bấm</div>');
+}
+function renderBQ() {
+  const box = $('bqbody'); if (!box) return;
+  const sig = JSON.stringify(S.bq); if (sig === S.bqSig) return; S.bqSig = sig;
+  const items = S.bq || [];
+  if (!items.length) { box.innerHTML = emptyHTML('vote', isAdmin() ? 'Chưa có nội dung biểu quyết. Chuyên viên nhập ở sheet BieuQuyet (chọn kỳ họp, ghi nội dung).' : 'Chưa có nội dung biểu quyết cho kỳ họp này.'); return; }
+  const open = items.find(i => i.trangThai === 'Đang biểu quyết');
+  let h = '';
+  if (open) {
+    h += '<div class="card bqopen"><span class="chip livechip"><i class="blink"></i> ĐANG BIỂU QUYẾT</span>' +
+      '<h2 class="qtitle">' + esc(open.noiDung) + '</h2>' + docLinks(open.tl);
+    if (isDB()) {
+      h += '<div class="vbtns">' + [['Tán thành', 't', 'vote'], ['Không tán thành', 'k', 'x'], ['Không biểu quyết', 'n', 'minus']].map(b =>
+        '<button class="vbtn ' + b[1] + (open.myVote === b[0] ? ' on' : '') + '" onclick="bqVote(\'' + esc(open.ma) + '\',\'' + b[0] + '\')">' + esc(b[0]) + '</button>').join('') + '</div>' +
+        '<div class="muted" style="margin-top:12px">' + (open.myVote ? 'Bạn đã chọn <b>' + esc(open.myVote) + '</b>. Có thể đổi lựa chọn cho đến khi chủ tọa kết thúc biểu quyết.' : 'Bạn chưa biểu quyết.') +
+        '<br>Đã có ' + open.daBam + '/' + open.tong + ' đại biểu biểu quyết.</div>';
+    }
+    if (open.kq) h += bqResult(open, false);
+    if (isAdmin()) h += '<div class="acts"><button class="sbtn red" onclick="bqAdmin(\'' + esc(open.ma) + '\',\'close\')">Kết thúc biểu quyết</button></div>';
+    h += '</div>';
+  }
+  const rest = items.filter(i => i !== open);
+  if (rest.length) h += '<div class="sec">Các nội dung biểu quyết</div>';
+  h += rest.map((i, n) => {
+    const done = i.trangThai === 'Đã kết thúc';
+    return '<div class="card" style="margin-bottom:12px">' + statusChipBQ(i.trangThai) +
+      '<div class="dtitle" style="-webkit-line-clamp:unset">' + esc(i.noiDung) + '</div>' + docLinks(i.tl) +
+      (done ? bqResult(i, true) : '') +
+      (done && i.myVote ? '<div class="muted">Bạn đã chọn: <b>' + esc(i.myVote) + '</b></div>' : '') +
+      (done && i.dongLuc ? '<div class="muted">Kết thúc lúc ' + esc(i.dongLuc) + '</div>' : '') +
+      (isAdmin() ? '<div class="acts"><button class="sbtn green" onclick="bqAdmin(\'' + esc(i.ma) + '\',\'open\',' + done + ')">' + (done ? 'Mở lại biểu quyết' : 'Mở biểu quyết') + '</button></div>' : '') +
+      '</div>';
+  }).join('');
+  box.innerHTML = h;
+}
+function statusChipBQ(t) {
+  const c = t === 'Đang biểu quyết' ? 'g' : t === 'Đã kết thúc' ? 'x' : 'b';
+  return '<span class="chip ' + c + '">' + esc(t) + '</span>';
+}
+async function bqVote(ma, lc) {
+  try {
+    const r = await api('bqVote', { ma: ma, luaChon: lc, kyHop: S.ky }, 'Đang ghi nhận…');
+    S.bq = r.items; renderBQ(); toast('Đã ghi nhận: ' + lc);
+  } catch (e) { toast(e.message); bqLoad().catch(() => {}); }
+}
+async function bqAdmin(ma, op, reopen) {
+  const it = (S.bq || []).find(i => i.ma === ma);
+  const msg = op === 'close' ? 'Kết thúc biểu quyết và chốt kết quả cho nội dung:\n"' + (it ? it.noiDung : '') + '"?'
+    : reopen ? 'Mở lại biểu quyết? Kết quả đã chốt sẽ được tính lại khi kết thúc lần sau.'
+    : 'Mở biểu quyết cho nội dung:\n"' + (it ? it.noiDung : '') + '"?\n(Nội dung khác đang mở sẽ tự kết thúc.)';
+  if (!confirm(msg)) return;
+  try { const r = await api('bqAdmin', { ma: ma, op: op, kyHop: S.ky }, 'Đang xử lý…'); S.bq = r.items; renderBQ(); }
+  catch (e) { toast(e.message); }
+}
+
+/* ===================== PHIẾU XIN Ý KIẾN ===================== */
+function pykHTML(ma) {
+  return headerHTML(ma ? 'phieu' : 'home') + '<div class="ptitle">Phiếu xin ý kiến</div><div id="pykbody">' + loadingBlock() + '</div>';
+}
+function initPyk(ma) {
+  const box = $('pykbody');
+  const p = ma ? api('pykGet', { ma: ma }).then(r => { S.pyk = r; S.pykSel = r.my ? r.my.yKien : ''; renderPykDetail(); })
+               : api('pykList').then(r => renderPykList(r.items));
+  p.catch(e => { box.innerHTML = errBlock(e.message, 'initPyk(' + (ma ? '\'' + esc(ma) + '\'' : '') + ')'); });
+}
+function pykChip(t) { return '<span class="chip ' + (t === 'Đang lấy ý kiến' ? 'g' : t === 'Nháp' ? 'b' : 'x') + '">' + esc(t) + '</span>'; }
+function renderPykList(items) {
+  const box = $('pykbody'); if (!box) return;
+  if (!items.length) { box.innerHTML = emptyHTML('chat', isAdmin() ? 'Chưa có phiếu. Chuyên viên nhập ở sheet PhieuYKien (tiêu đề, nội dung, hạn trả lời).' : 'Chưa có phiếu xin ý kiến nào.'); return; }
+  box.innerHTML = items.map(p =>
+    '<button class="doc" onclick="nav(\'phieu/' + encodeURIComponent(p.ma) + '\')"><div class="dicon">' + ic('chat', 1.8) + '</div><div class="dbody">' +
+    pykChip(p.trangThai) + '<div class="dtitle">' + esc(p.tieuDe) + '</div>' +
+    (p.han ? '<div class="dmeta">' + ic('clock') + 'Hạn trả lời: ' + esc(p.han) + '</div>' : '') +
+    (isDB() ? (p.myAnswer ? '<div class="dmeta" style="color:#1F6B37">' + ic('vote') + 'Bạn đã trả lời: ' + esc(p.myAnswer) + '</div>'
+                         : (p.trangThai === 'Đang lấy ý kiến' ? '<div class="nofile">Bạn chưa trả lời</div>' : ''))
+            : '<div class="dmeta">' + ic('user') + 'Đã trả lời: ' + p.daTraLoi + '/' + p.tong + '</div>') +
+    '</div><div class="chev">' + ic('chev') + '</div></button>').join('');
+}
+function renderPykDetail() {
+  const box = $('pykbody'); if (!box) return;
+  const r = S.pyk, p = r.phieu, open = p.trangThai === 'Đang lấy ý kiến';
+  let h = '<div class="card">' + pykChip(p.trangThai) + '<h2 class="qtitle">' + esc(p.tieuDe) + '</h2>' +
+    (p.han ? '<div class="dmeta">' + ic('clock') + 'Hạn trả lời: ' + esc(p.han) + '</div>' : '') +
+    (p.kyHop ? '<div class="dmeta">' + ic('layers') + esc(p.kyHop) + '</div>' : '') +
+    (p.noiDung ? '<div class="pre">' + esc(p.noiDung) + '</div>' : '') + docLinks(p.tl) + '</div>';
+  if (isDB()) {
+    if (open) {
+      h += '<div class="sec">Ý kiến của đại biểu</div><div class="card">' +
+        ['Đồng ý', 'Không đồng ý', 'Ý kiến khác'].map(o => '<label class="opt' + (S.pykSel === o ? ' on' : '') + '"><input type="radio" name="yk" value="' + o + '"' +
+          (S.pykSel === o ? ' checked' : '') + ' onchange="S.pykSel=this.value;document.querySelectorAll(\'.opt\').forEach(x=>x.classList.toggle(\'on\',x.querySelector(\'input\').checked))">' + o + '</label>').join('') +
+        '<div class="lbl">Ý kiến góp ý (không bắt buộc, trừ khi chọn "Ý kiến khác")</div>' +
+        '<textarea class="ta" id="gopy" placeholder="Nhập ý kiến góp ý…">' + esc(r.my ? r.my.gopY : '') + '</textarea>' +
+        '<button class="btn full" onclick="pykSend()">' + (r.my ? 'CẬP NHẬT Ý KIẾN' : 'GỬI Ý KIẾN') + '</button>' +
+        (r.my ? '<div class="muted" style="text-align:center;margin-top:8px">Đã gửi lúc ' + esc(r.my.thoiGian) + '. Có thể sửa đến hết hạn.</div>' : '') + '</div>';
+    } else {
+      h += '<div class="card" style="margin-top:14px">' + (r.my ? 'Ý kiến của bạn: <b>' + esc(r.my.yKien) + '</b>' + (r.my.gopY ? '<div class="pre">' + esc(r.my.gopY) + '</div>' : '') : 'Bạn không trả lời phiếu này.') + '</div>';
+    }
+  }
+  if (r.tongHop) {
+    const t = r.tongHop;
+    h += '<div class="sec">Tổng hợp' + (open ? ' (đang cập nhật)' : '') + '</div><div class="card">' +
+      bars([['Đồng ý', t.dongY, '#2E8B57'], ['Không đồng ý', t.khongDongY, '#C0392B'], ['Ý kiến khác', t.khac, '#C2861C'], ['Chưa trả lời', Math.max(0, t.tong - t.daTraLoi), '#9A9088']], t.tong) +
+      '<div class="muted">Đã trả lời ' + t.daTraLoi + '/' + t.tong + ' đại biểu</div></div>';
+  }
+  if (r.chiTiet) {
+    h += '<div class="sec">Chi tiết ý kiến (' + r.chiTiet.length + ')</div><div class="card">' +
+      (r.chiTiet.length ? r.chiTiet.map(c => '<div class="rowc"><b>' + esc(c.hoTen) + '</b> · <span class="chip ' + (c.yKien === 'Đồng ý' ? 'g' : c.yKien === 'Không đồng ý' ? 'r' : '') + '">' + esc(c.yKien) + '</span>' +
+        (c.gopY ? '<div class="pre" style="margin-top:6px">' + esc(c.gopY) + '</div>' : '') + '<div class="muted">' + esc(c.thoiGian) + '</div></div>').join('') : '<div class="muted">Chưa có ý kiến.</div>') + '</div>';
+    if (r.chuaTraLoi && r.chuaTraLoi.length) h += '<div class="sec">Chưa trả lời (' + r.chuaTraLoi.length + ')</div><div class="card"><div class="pre" style="margin:0">' + r.chuaTraLoi.map(esc).join(', ') + '</div></div>';
+  }
+  if (isAdmin()) {
+    h += '<div class="acts" style="justify-content:center;margin-top:18px">' +
+      (open ? '<button class="sbtn red" onclick="pykAdmin(\'' + esc(p.ma) + '\',\'close\')">Đóng phiếu</button>'
+            : '<button class="sbtn green" onclick="pykAdmin(\'' + esc(p.ma) + '\',\'open\')">' + (p.trangThai === 'Nháp' ? 'Gửi phiếu cho đại biểu' : 'Mở lại phiếu') + '</button>') + '</div>';
+  }
+  box.innerHTML = h;
+}
+async function pykSend() {
+  const g = $('gopy').value;
+  if (!S.pykSel) { toast('Vui lòng chọn Đồng ý, Không đồng ý hoặc Ý kiến khác'); return; }
+  if (S.pykSel === 'Ý kiến khác' && !g.trim()) { toast('Vui lòng ghi rõ ý kiến khác'); return; }
+  try {
+    const r = await api('pykAnswer', { ma: S.pyk.phieu.ma, yKien: S.pykSel, gopY: g }, 'Đang gửi…');
+    S.pyk = r; renderPykDetail(); toast('Đã gửi ý kiến'); window.scrollTo(0, 0);
+  } catch (e) { toast(e.message); }
+}
+async function pykAdmin(ma, op) {
+  if (!confirm(op === 'close' ? 'Đóng phiếu, đại biểu sẽ không trả lời được nữa?' : 'Mở phiếu để đại biểu trả lời?')) return;
+  try { S.pyk = await api('pykAdmin', { ma: ma, op: op }, 'Đang xử lý…'); renderPykDetail(); }
+  catch (e) { toast(e.message); }
+}
+
+/* ===================== CHẤT VẤN / THẢO LUẬN ===================== */
+function cvHTML() {
+  return headerHTML('home') + '<div class="ptitle">Chất vấn / Thảo luận</div>' + kySel('initCV()') + '<div id="cvform"></div><div id="cvbody">' + loadingBlock() + '</div>';
+}
+function initCV() {
+  S.cvEdit = null; S.cvLoai = S.cvLoai || 'Chất vấn'; S.cvSig = '';
+  renderCVForm();
+  $('cvbody').innerHTML = loadingBlock();
+  cvLoad().catch(e => { $('cvbody').innerHTML = errBlock(e.message, 'initCV()'); });
+  startPoll(cvLoad, 6000);
+}
+async function cvLoad() { const r = await api('cvList', { kyHop: S.ky }); S.cv = r.items; renderCV(); }
+function kyEnded() { const k = S.kyHop.find(x => x.ten === S.ky); return !k || k.trangThai === 'Đã kết thúc'; }
+function renderCVForm() {
+  const box = $('cvform'); if (!box) return;
+  if (!isDB()) { box.innerHTML = ''; return; }
+  if (kyEnded() && !S.cvEdit) { box.innerHTML = '<div class="card empty" style="margin-top:14px">Kỳ họp đã kết thúc hoặc chưa chọn kỳ họp, không nhận đăng ký mới.</div>'; return; }
+  const e = S.cvEdit ? (S.cv || []).find(x => x.ma === S.cvEdit) : null;
+  const loai = S.cvLoai;
+  box.innerHTML = '<div class="sec">' + (e ? 'Sửa đăng ký' : 'Đăng ký phát biểu') + '</div><div class="card">' +
+    '<div class="seg">' + ['Chất vấn', 'Thảo luận'].map(l => '<button class="' + (loai === l ? 'on' : '') + '" onclick="cvSetLoai(\'' + l + '\')">' + l + '</button>').join('') + '</div>' +
+    (loai === 'Chất vấn' ? '<div class="lbl">Người bị chất vấn</div><input class="inp" id="cvng" placeholder="VD: Chủ tịch UBND phường" value="' + esc(e ? e.nguoiBiCV : (S.cvDraftNg || '')) + '" oninput="S.cvDraftNg=this.value">' : '') +
+    '<div class="lbl">Nội dung ' + (loai === 'Chất vấn' ? 'chất vấn' : 'thảo luận') + '</div>' +
+    '<textarea class="ta" id="cvnd" placeholder="Nhập nội dung…" oninput="S.cvDraft=this.value">' + esc(e ? e.noiDung : (S.cvDraft || '')) + '</textarea>' +
+    '<button class="btn full" onclick="cvSend()">' + (e ? 'LƯU THAY ĐỔI' : 'GỬI ĐĂNG KÝ') + '</button>' +
+    (e ? '<button class="clear" style="display:block;margin:8px auto 0" onclick="S.cvEdit=null;renderCVForm()">Hủy sửa</button>' : '') + '</div>';
+}
+function cvSetLoai(l) {
+  const nd = $('cvnd'); if (nd) S.cvDraft = nd.value;
+  S.cvLoai = l; renderCVForm();
+}
+function cvChip(t) { return '<span class="chip ' + (t === 'Đang phát biểu' ? 'g' : t === 'Đã xong' ? 'x' : 'b') + '">' + esc(t) + '</span>'; }
+function renderCV() {
+  const box = $('cvbody'); if (!box) return;
+  const sig = JSON.stringify(S.cv); if (sig === S.cvSig) return; S.cvSig = sig;
+  const items = S.cv || [];
+  let h = '<div class="sec">Danh sách đăng ký (' + items.length + ')</div>';
+  if (!items.length) { box.innerHTML = h + emptyHTML('mic', 'Chưa có đại biểu đăng ký.'); return; }
+  h += items.map((c, i) => {
+    let acts = '';
+    if (c.cuaToi && c.trangThai === 'Chờ') acts += '<button class="sbtn" onclick="cvEditStart(\'' + esc(c.ma) + '\')">Sửa</button><button class="sbtn" onclick="cvDel(\'' + esc(c.ma) + '\')">Rút đăng ký</button>';
+    if (isAdmin()) {
+      acts += '<button class="sbtn" onclick="cvAdm(\'' + esc(c.ma) + '\',\'up\')" aria-label="Lên">▲</button><button class="sbtn" onclick="cvAdm(\'' + esc(c.ma) + '\',\'down\')" aria-label="Xuống">▼</button>';
+      if (c.trangThai !== 'Đang phát biểu') acts += '<button class="sbtn green" onclick="cvAdm(\'' + esc(c.ma) + '\',\'now\')">Mời phát biểu</button>';
+      if (c.trangThai !== 'Đã xong') acts += '<button class="sbtn" onclick="cvAdm(\'' + esc(c.ma) + '\',\'done\')">Đã xong</button>';
+      else acts += '<button class="sbtn" onclick="cvAdm(\'' + esc(c.ma) + '\',\'wait\')">Đưa về chờ</button>';
+      acts += '<button class="sbtn" onclick="cvResult(\'' + esc(c.ma) + '\')">Ghi kết quả</button>';
+    }
+    return '<div class="card cvitem' + (c.trangThai === 'Đang phát biểu' ? ' now' : '') + '" style="margin-bottom:12px">' +
+      '<div style="display:flex;gap:12px;align-items:center"><div class="num">' + (i + 1) + '</div><div style="flex:1;min-width:0"><b>' + esc(c.hoTen) + '</b>' + (c.cuaToi ? ' <span class="muted">(bạn)</span>' : '') +
+      '<div style="margin-top:4px">' + '<span class="chip">' + esc(c.loai) + '</span> ' + cvChip(c.trangThai) + '</div></div></div>' +
+      (c.nguoiBiCV ? '<div class="dmeta" style="margin-top:10px">' + ic('user') + 'Người bị chất vấn: <b>' + esc(c.nguoiBiCV) + '</b></div>' : '') +
+      '<div class="pre">' + esc(c.noiDung) + '</div>' +
+      (c.ketQua ? '<div class="verdict ok" style="font-weight:500"><b>Kết quả trả lời:</b> ' + esc(c.ketQua) + '</div>' : '') +
+      (acts ? '<div class="acts">' + acts + '</div>' : '') + '</div>';
+  }).join('');
+  box.innerHTML = h;
+}
+async function cvSend() {
+  const nd = $('cvnd').value.trim(), ng = $('cvng') ? $('cvng').value.trim() : '';
+  if (!nd) { toast('Vui lòng nhập nội dung'); return; }
+  if (S.cvLoai === 'Chất vấn' && !ng) { toast('Vui lòng ghi người bị chất vấn'); return; }
+  try {
+    const r = await api('cvSave', { ma: S.cvEdit || '', kyHop: S.ky, loai: S.cvLoai, nguoiBiCV: ng, noiDung: nd }, 'Đang gửi…');
+    toast(S.cvEdit ? 'Đã lưu thay đổi' : 'Đã gửi đăng ký');
+    S.cvEdit = null; S.cvDraft = ''; S.cvDraftNg = ''; S.cv = r.items; S.cvSig = '';
+    renderCVForm(); renderCV();
+  } catch (e) { toast(e.message); }
+}
+function cvEditStart(ma) {
+  const c = (S.cv || []).find(x => x.ma === ma); if (!c) return;
+  S.cvEdit = ma; S.cvLoai = c.loai; renderCVForm(); window.scrollTo({ top: $('cvform').offsetTop - 10, behavior: 'smooth' });
+}
+async function cvDel(ma) {
+  if (!confirm('Rút đăng ký này?')) return;
+  try { const r = await api('cvDelete', { ma: ma, kyHop: S.ky }, 'Đang xử lý…'); S.cv = r.items; S.cvSig = ''; renderCV(); toast('Đã rút đăng ký'); }
+  catch (e) { toast(e.message); }
+}
+async function cvAdm(ma, op, text) {
+  try { const r = await api('cvAdmin', { ma: ma, op: op, text: text, kyHop: S.ky }, 'Đang xử lý…'); S.cv = r.items; S.cvSig = ''; renderCV(); }
+  catch (e) { toast(e.message); }
+}
+function cvResult(ma) {
+  const c = (S.cv || []).find(x => x.ma === ma);
+  const t = prompt('Kết quả trả lời / ghi chú cho đăng ký của ' + (c ? c.hoTen : '') + ':', c ? c.ketQua : '');
+  if (t !== null) cvAdm(ma, 'result', t);
+}
+
+/* ---- Dữ liệu mẫu giai đoạn 2 (chỉ dùng ở chế độ xem thử) ---- */
+const M2 = (() => {
+  const names = Array.from({ length: 22 }, (_, i) => 'Đại biểu ' + String(i + 1).padStart(2, '0'));
+  const seed = (t, k) => { const v = {}; for (let i = 0; i < t + k; i++) v['u' + i] = i < t ? 'Tán thành' : 'Không tán thành'; return v; };
+  return {
+    names: names, tong: 22,
+    bq: [
+      { ma: 'BQ001', kyHop: 'Kỳ họp thứ Mười', noiDung: 'Thông qua Nghị quyết về dự toán thu, chi ngân sách phường năm 2027', tl: ['TL0006', 'TL0007'], trangThai: 'Đang biểu quyết', moLuc: '', dongLuc: '' },
+      { ma: 'BQ002', kyHop: 'Kỳ họp thứ Mười', noiDung: 'Thông qua Nghị quyết về kế hoạch đầu tư công năm 2027', tl: [], trangThai: 'Chưa biểu quyết', moLuc: '', dongLuc: '' },
+      { ma: 'BQ003', kyHop: 'Kỳ họp thứ Chín (chuyên đề)', noiDung: 'Thông qua Nghị quyết điều chỉnh kế hoạch đầu tư công năm 2026', tl: ['TL0004'], trangThai: 'Đã kết thúc', moLuc: '', dongLuc: '10:42 15/10/2026' }
+    ],
+    votes: { BQ001: seed(13, 1), BQ003: seed(20, 1) },
+    pyk: [
+      { ma: 'PYK001', kyHop: '', tieuDe: 'Xin ý kiến về chủ trương đặt tên đường, phố trên địa bàn phường', noiDung: 'Thực hiện Kế hoạch của Thường trực HĐND phường, đề nghị đại biểu cho ý kiến về dự kiến danh mục đặt tên đường, phố (dữ liệu mẫu).\n\nĐại biểu chọn một trong ba phương án và ghi góp ý nếu có.', tl: ['TL0008'], han: '20/12/2026', trangThai: 'Đang lấy ý kiến' },
+      { ma: 'PYK002', kyHop: 'Kỳ họp thứ Mười', tieuDe: 'Xin ý kiến về dự kiến chương trình Kỳ họp thứ Mười', noiDung: 'Đề nghị đại biểu cho ý kiến về dự kiến chương trình kỳ họp (dữ liệu mẫu).', tl: ['TL0009'], han: '05/12/2026', trangThai: 'Đã đóng' },
+      { ma: 'PYK003', kyHop: '', tieuDe: 'Phiếu nháp chưa gửi đại biểu', noiDung: 'Chỉ chuyên viên nhìn thấy phiếu ở trạng thái Nháp.', tl: [], han: '31/12/2026', trangThai: 'Nháp' }
+    ],
+    ans: {
+      PYK001: names.slice(0, 9).map((n, i) => ({ u: 'u' + i, hoTen: n, yKien: i === 4 ? 'Ý kiến khác' : 'Đồng ý', gopY: i === 4 ? 'Đề nghị bổ sung thêm phương án tên thứ hai.' : '', thoiGian: '09:1' + i + ' 14/12/2026' })),
+      PYK002: names.slice(0, 20).map((n, i) => ({ u: 'u' + i, hoTen: n, yKien: i === 7 ? 'Không đồng ý' : 'Đồng ý', gopY: '', thoiGian: '15:00 04/12/2026' }))
+    },
+    cv: [
+      { ma: 'CV0001', kyHop: 'Kỳ họp thứ Mười', loai: 'Chất vấn', u: 'u2', nguoiBiCV: 'Chủ tịch UBND phường', noiDung: 'Đề nghị cho biết tiến độ cải tạo hệ thống thoát nước khu dân cư và giải pháp chống ngập trong mùa mưa tới (dữ liệu mẫu).', trangThai: 'Chờ', ketQua: '' },
+      { ma: 'CV0002', kyHop: 'Kỳ họp thứ Mười', loai: 'Thảo luận', u: 'u6', nguoiBiCV: '', noiDung: 'Góp ý về dự toán chi sự nghiệp giáo dục năm 2027 (dữ liệu mẫu).', trangThai: 'Chờ', ketQua: '' }
+    ],
+    seq: 2
+  };
+})();
+function mock2(action, p) {
+  const u = S.user || {}, me = 'me', live = u.vaiTro === 'QUAN_TRI' || u.vaiTro === 'THEO_DOI', admin = u.vaiTro === 'QUAN_TRI';
+  const fail = m => ({ ok: false, error: m });
+  const tally = (b) => { const v = M2.votes[b.ma] || {}; let t = 0, k = 0, da = 0; Object.keys(v).forEach(x => { da++; if (v[x] === 'Tán thành') t++; else if (v[x] === 'Không tán thành') k++; });
+    return { tong: M2.tong, tanThanh: t, khongTanThanh: k, khongBieuQuyet: M2.tong - t - k, daBam: da, quaNua: t * 2 > M2.tong }; };
+  const bqList = () => ({ ok: true, items: M2.bq.filter(b => !p.kyHop || b.kyHop === p.kyHop).map(b => { const k = tally(b);
+    return Object.assign({}, b, { myVote: (M2.votes[b.ma] || {})[me] || '', daBam: k.daBam, tong: k.tong, kq: (live || b.trangThai === 'Đã kết thúc') ? k : null }); }) });
+  const pykStat = x => { const a = M2.ans[x.ma] || []; const c = y => a.filter(r => r.yKien === y).length; return { dongY: c('Đồng ý'), khongDongY: c('Không đồng ý'), khac: c('Ý kiến khác'), daTraLoi: a.length, tong: M2.tong }; };
+  const pykGet = ma => { const x = M2.pyk.find(q => q.ma === ma); if (!x || (x.trangThai === 'Nháp' && !admin)) return fail('Không tìm thấy phiếu'); const a = M2.ans[ma] || [];
+    const mine = a.find(r => r.u === me); const done = a.map(r => r.u);
+    return { ok: true, phieu: x, my: mine ? { yKien: mine.yKien, gopY: mine.gopY, thoiGian: mine.thoiGian } : null,
+      tongHop: (live || x.trangThai === 'Đã đóng') ? pykStat(x) : null, chiTiet: live ? a : null,
+      chuaTraLoi: live ? M2.names.filter((n, i) => done.indexOf('u' + i) < 0) : null }; };
+  const cvList = () => ({ ok: true, items: M2.cv.filter(c => !p.kyHop || c.kyHop === p.kyHop).map(c => Object.assign({}, c, {
+    hoTen: c.u === me ? u.hoTen : M2.names[+c.u.slice(1)], cuaToi: c.u === me, thoiGian: '' })) });
+  switch (action) {
+    case 'pulse': { const o = M2.bq.find(b => b.trangThai === 'Đang biểu quyết'); const ph = M2.pyk.filter(x => x.trangThai === 'Đang lấy ý kiến');
+      const cv = M2.cv.find(c => c.trangThai === 'Đang phát biểu');
+      return { ok: true, bq: o ? { ma: o.ma, noiDung: o.noiDung, kyHop: o.kyHop } : null, phieuMo: ph.length,
+        chuaTraLoi: u.vaiTro === 'DAI_BIEU' ? ph.filter(x => !(M2.ans[x.ma] || []).some(r => r.u === me)).length : 0, cvDang: cv ? { kyHop: cv.kyHop, loai: cv.loai } : null }; }
+    case 'bqList': return bqList();
+    case 'bqVote': { const b = M2.bq.find(x => x.ma === p.ma); if (!b || b.trangThai !== 'Đang biểu quyết') return fail('Nội dung này hiện không mở biểu quyết');
+      (M2.votes[b.ma] = M2.votes[b.ma] || {})[me] = p.luaChon; return bqList(); }
+    case 'bqAdmin': { const b = M2.bq.find(x => x.ma === p.ma);
+      if (p.op === 'open') { M2.bq.forEach(x => { if (x.trangThai === 'Đang biểu quyết') { x.trangThai = 'Đã kết thúc'; x.dongLuc = 'vừa xong'; } }); b.trangThai = 'Đang biểu quyết'; }
+      else { b.trangThai = 'Đã kết thúc'; b.dongLuc = 'vừa xong'; } return bqList(); }
+    case 'pykList': return { ok: true, items: M2.pyk.filter(x => admin || x.trangThai !== 'Nháp').map(x => { const s = pykStat(x); const m = (M2.ans[x.ma] || []).find(r => r.u === me);
+      return { ma: x.ma, kyHop: x.kyHop, tieuDe: x.tieuDe, han: x.han, trangThai: x.trangThai, myAnswer: m ? m.yKien : '', daTraLoi: s.daTraLoi, tong: s.tong }; }) };
+    case 'pykGet': return pykGet(p.ma);
+    case 'pykAnswer': { const a = M2.ans[p.ma] = M2.ans[p.ma] || []; const i = a.findIndex(r => r.u === me); const row = { u: me, hoTen: u.hoTen, yKien: p.yKien, gopY: p.gopY || '', thoiGian: 'vừa xong' };
+      if (i >= 0) a[i] = row; else a.push(row); return pykGet(p.ma); }
+    case 'pykAdmin': { const x = M2.pyk.find(q => q.ma === p.ma); x.trangThai = p.op === 'open' ? 'Đang lấy ý kiến' : 'Đã đóng'; return pykGet(p.ma); }
+    case 'cvList': return cvList();
+    case 'cvSave': { if (p.ma) { const c = M2.cv.find(x => x.ma === p.ma); Object.assign(c, { loai: p.loai, nguoiBiCV: p.loai === 'Chất vấn' ? p.nguoiBiCV : '', noiDung: p.noiDung }); }
+      else M2.cv.push({ ma: 'CV' + String(++M2.seq).padStart(4, '0'), kyHop: p.kyHop, loai: p.loai, u: me, nguoiBiCV: p.loai === 'Chất vấn' ? p.nguoiBiCV : '', noiDung: p.noiDung, trangThai: 'Chờ', ketQua: '' });
+      return cvList(); }
+    case 'cvDelete': M2.cv = M2.cv.filter(c => c.ma !== p.ma); return cvList();
+    case 'cvAdmin': { const c = M2.cv.find(x => x.ma === p.ma), same = M2.cv.filter(x => x.kyHop === c.kyHop);
+      if (p.op === 'up' || p.op === 'down') { const i = M2.cv.indexOf(c), j = M2.cv.indexOf(same[same.indexOf(c) + (p.op === 'up' ? -1 : 1)]); if (j >= 0) { M2.cv[i] = M2.cv[j]; M2.cv[j] = c; } }
+      else if (p.op === 'now') { same.forEach(x => { if (x.trangThai === 'Đang phát biểu') x.trangThai = 'Đã xong'; }); c.trangThai = 'Đang phát biểu'; }
+      else if (p.op === 'done') c.trangThai = 'Đã xong'; else if (p.op === 'wait') c.trangThai = 'Chờ'; else if (p.op === 'result') c.ketQua = p.text || '';
+      return cvList(); }
+  }
+  return null;
 }
 
 /* ------------------------- Khởi động ------------------------- */
@@ -715,7 +1151,10 @@ const MOCK = {
 };
 function mockApi(action, p) {
   return new Promise(ok => setTimeout(() => {
-    const user = { username: p.username || 'demo', hoTen: 'Đại biểu xem thử', chucVu: 'Đại biểu HĐND phường', toDaiBieu: 'Tổ 1', vaiTro: 'DAI_BIEU', phaiDoiMK: false };
+    const un = p.username || 'demo';
+    const vt = /^admin/i.test(un) ? 'QUAN_TRI' : /^td/i.test(un) ? 'THEO_DOI' : 'DAI_BIEU';
+    const user = { username: un, hoTen: vt === 'QUAN_TRI' ? 'Chuyên viên xem thử' : vt === 'THEO_DOI' ? 'Thường trực HĐND (xem thử)' : 'Đại biểu xem thử',
+      chucVu: vt === 'QUAN_TRI' ? 'Chuyên viên giúp việc HĐND' : vt === 'THEO_DOI' ? 'Tài khoản theo dõi' : 'Đại biểu HĐND phường', toDaiBieu: 'Tổ 1', vaiTro: vt, phaiDoiMK: false };
     switch (action) {
       case 'config': return ok({ ok: true, config: MOCK.cfg });
       case 'login': return ok({ ok: true, token: 'demo-token', user: Object.assign(user, { phaiDoiMK: /^doimk/i.test(p.username || '') }) });
@@ -725,7 +1164,7 @@ function mockApi(action, p) {
       case 'changePassword': return ok({ ok: true, user: Object.assign({}, S.user, { phaiDoiMK: false }) });
       case 'getFile': return ok({ ok: true, name: 'tai-lieu-mau.pdf', mime: 'application/pdf', data: MOCK_PDF });
       case 'logout': return ok({ ok: true });
-      default: return ok({ ok: false, error: 'Chức năng không tồn tại' });
+      default: return ok(mock2(action, p) || { ok: false, error: 'Chức năng không tồn tại' });
     }
   }, action === 'getFile' ? 500 : 250));
 }
